@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Produtos — Neia Admin</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <!-- Sidebar (injected via template) -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="sidebar-header">
+        <a href="./dashboard.html" class="sidebar-logo">
+          <span class="sidebar-logo__icon">✦</span>
+          <span class="sidebar-logo__text">Neia Admin</span>
+        </a>
+        <button class="sidebar-toggle" id="sidebar-toggle"><i data-lucide="chevrons-left"></i></button>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-title">Menu Principal</div>
+        <a href="./dashboard.html" class="sidebar-nav-item" id="nav-dashboard"><i data-lucide="layout-dashboard"></i><span class="sidebar-nav-item__label">Dashboard</span></a>
+        <a href="./products.html" class="sidebar-nav-item" id="nav-products"><i data-lucide="package"></i><span class="sidebar-nav-item__label">Produtos</span></a>
+        <a href="./categories.html" class="sidebar-nav-item" id="nav-categories"><i data-lucide="tag"></i><span class="sidebar-nav-item__label">Categorias</span></a>
+        <a href="./banners.html" class="sidebar-nav-item" id="nav-banners"><i data-lucide="image"></i><span class="sidebar-nav-item__label">Banners</span></a>
+        <div class="sidebar-section-title">Configurações</div>
+        <a href="./store-info.html" class="sidebar-nav-item" id="nav-store"><i data-lucide="store"></i><span class="sidebar-nav-item__label">Info da Loja</span></a>
+        <a href="./settings.html" class="sidebar-nav-item" id="nav-settings"><i data-lucide="settings"></i><span class="sidebar-nav-item__label">Configurações</span></a>
+        <div class="sidebar-section-title">Acesso</div>
+        <a href="../index.html" class="sidebar-nav-item" target="_blank"><i data-lucide="external-link"></i><span class="sidebar-nav-item__label">Ver Site Público</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user__avatar" id="user-avatar">N</div>
+          <div class="sidebar-user__info"><span class="sidebar-user__name" id="user-name">Neia</span><span class="sidebar-user__role">Administradora</span></div>
+          <button class="sidebar-logout" id="logout-btn"><i data-lucide="log-out"></i></button>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <main class="admin-main">
+      <header class="admin-header">
+        <button class="admin-header__menu-btn" id="mobile-menu-btn"><i data-lucide="menu"></i></button>
+        <h1 class="admin-header__title">Produtos</h1>
+        <div class="admin-header__actions">
+          <a href="../index.html" class="admin-header__btn" target="_blank"><i data-lucide="external-link"></i></a>
+          <div class="admin-header__avatar" id="header-avatar">N</div>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <div class="admin-page-header">
+          <div>
+            <nav class="breadcrumb">
+              <div class="breadcrumb__item"><a href="./dashboard.html" class="breadcrumb__link">Dashboard</a><span class="breadcrumb__sep">/</span></div>
+              <div class="breadcrumb__item"><span class="breadcrumb__current">Produtos</span></div>
+            </nav>
+            <h2 class="admin-page-title">Gerenciar Produtos</h2>
+            <p class="admin-page-subtitle">Cadastre, edite e organize o catálogo da loja</p>
+          </div>
+          <a href="./product-form.html" class="btn btn--primary">
+            <i data-lucide="plus"></i> Novo Produto
+          </a>
+        </div>
+
+        <!-- Filters Bar -->
+        <div style="display:flex;gap:var(--space-sm);margin-bottom:var(--space-lg);flex-wrap:wrap;align-items:center">
+          <div class="table-search">
+            <i data-lucide="search"></i>
+            <input type="search" id="prod-search" placeholder="Buscar produto..." />
+          </div>
+          <select class="form-select" id="cat-filter" style="width:auto;padding:.5rem .75rem">
+            <option value="">Todas categorias</option>
+          </select>
+          <select class="form-select" id="status-filter" style="width:auto;padding:.5rem .75rem">
+            <option value="">Todos status</option>
+            <option value="active">Ativo</option>
+            <option value="inactive">Inativo</option>
+            <option value="promo">Em promoção</option>
+          </select>
+        </div>
+
+        <div class="admin-table-wrap">
+          <div class="table-toolbar">
+            <div class="table-toolbar__title">
+              <span id="prod-count">0</span> produto(s) encontrado(s)
+            </div>
+            <div class="table-toolbar__actions">
+              <button class="btn btn--ghost btn--sm" id="select-all-btn">Selecionar Todos</button>
+              <button class="btn btn--outline btn--sm" id="bulk-promo-btn" style="display:none">Aplicar Desconto</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="admin-table" id="products-table">
+              <thead>
+                <tr>
+                  <th style="width:40px"><input type="checkbox" id="check-all" aria-label="Selecionar todos"></th>
+                  <th style="width:64px">IMG</th>
+                  <th>Nome</th>
+                  <th>Categoria</th>
+                  <th>Preço</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="products-tbody"></tbody>
+            </table>
+          </div>
+          <div class="table-pagination" id="pagination"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="modal-backdrop" class="modal-backdrop" style="display:none">
+    <div class="modal">
+      <div class="modal__icon" id="modal-icon">⚠️</div>
+      <h2 class="modal__title" id="modal-title"></h2>
+      <p class="modal__desc" id="modal-desc"></p>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" id="modal-cancel">Cancelar</button>
+        <button class="btn btn--danger" id="modal-confirm">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bulk Promo Modal -->
+  <div id="bulk-modal" class="modal-backdrop" style="display:none">
+    <div class="modal">
+      <div class="modal__icon">🏷️</div>
+      <h2 class="modal__title">Aplicar Desconto em Lote</h2>
+      <p class="modal__desc" id="bulk-desc"></p>
+      <div class="form-group" style="margin:var(--space-md) 0">
+        <label class="form-label" for="bulk-discount">Desconto (%)</label>
+        <input type="number" id="bulk-discount" class="form-input" min="1" max="99" value="20" placeholder="Ex: 20">
+      </div>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" id="bulk-cancel">Cancelar</button>
+        <button class="btn btn--secondary" id="bulk-apply">Aplicar Desconto</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/admin-shared.js"></script>
+  <script>
+    AdminShared.requireAuth();
+    AdminShared.initSidebar('nav-products');
+    AdminShared.initUser();
+
+    const PAGE_SIZE = 10;
+    let page = 1;
+    let selectedIds = new Set();
+    let currentList = [];
+
+    // Populate category filter
+    const catFilter = document.getElementById('cat-filter');
+    NeiaDB.Categories.getAll().forEach(c => {
+      catFilter.innerHTML += `<option value="${c.id}">${c.name}</option>`;
+    });
+
+    function getFiltered() {
+      let list = NeiaDB.Products.getAll();
+      const search = document.getElementById('prod-search').value.toLowerCase();
+      const cat    = catFilter.value;
+      const status = document.getElementById('status-filter').value;
+
+      if (search) list = list.filter(p => p.name.toLowerCase().includes(search) || p.description?.toLowerCase().includes(search));
+      if (cat)    list = list.filter(p => p.category_id === cat);
+      if (status === 'active')   list = list.filter(p => p.is_active);
+      if (status === 'inactive') list = list.filter(p => !p.is_active);
+      if (status === 'promo')    list = list.filter(p => p.is_promo);
+
+      return list;
+    }
+
+    function render() {
+      currentList = getFiltered();
+      const start = (page - 1) * PAGE_SIZE;
+      const pageItems = currentList.slice(start, start + PAGE_SIZE);
+
+      document.getElementById('prod-count').textContent = currentList.length;
+
+      const tbody = document.getElementById('products-tbody');
+      if (!pageItems.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:var(--space-2xl);color:var(--admin-text-light)">Nenhum produto encontrado.</td></tr>';
+        renderPagination();
+        return;
+      }
+
+      tbody.innerHTML = pageItems.map(p => {
+        const cat = NeiaDB.Categories.getById(p.category_id);
+        const checked = selectedIds.has(p.id) ? 'checked' : '';
+        return `
+          <tr>
+            <td><input type="checkbox" class="prod-check" data-id="${p.id}" ${checked} aria-label="Selecionar ${p.name}"></td>
+            <td>
+                ${p.image_url ? `<img src="${p.image_url}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;border-radius:var(--radius-md)">` : `<i data-lucide="package" style="color:var(--admin-text-light)"></i>`}
+              </div>
+            </td>
+            <td>
+              <strong>${p.name}</strong>
+              ${p.is_promo ? '<span class="badge badge--promo" style="margin-left:6px;font-size:10px">PROMO</span>' : ''}
+            </td>
+            <td style="color:var(--admin-text-light)">${cat?.name || '—'}</td>
+            <td>
+              ${p.is_promo && p.promo_price
+                ? `<span style="text-decoration:line-through;color:var(--admin-text-light);font-size:.8rem">${NeiaDB.Format.currency(p.price)}</span><br><strong style="color:var(--color-error)">${NeiaDB.Format.currency(p.promo_price)}</strong>`
+                : `<strong>${NeiaDB.Format.currency(p.price)}</strong>`
+              }
+            </td>
+            <td>
+              <label class="toggle-switch" title="${p.is_active ? 'Desativar' : 'Ativar'}">
+                <input type="checkbox" class="prod-toggle" data-id="${p.id}" ${p.is_active ? 'checked' : ''}>
+                <span class="toggle-track"></span>
+              </label>
+            </td>
+            <td>
+              <div class="table-actions">
+                <a href="./product-form.html?id=${p.id}" class="table-action-btn" title="Editar"><i data-lucide="pencil"></i></a>
+                <button class="table-action-btn table-action-btn--danger" data-delete="${p.id}" title="Excluir"><i data-lucide="trash-2"></i></button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      attachEvents();
+      renderPagination();
+      updateBulkBtn();
+      lucide.createIcons();
+    }
+
+    function renderPagination() {
+      const total = currentList.length;
+      const pages = Math.ceil(total / PAGE_SIZE);
+      const pag = document.getElementById('pagination');
+      if (!pag) return;
+
+      const start = (page - 1) * PAGE_SIZE + 1;
+      const end = Math.min(page * PAGE_SIZE, total);
+      pag.innerHTML = `
+        <div class="table-pagination__info">${total > 0 ? `Mostrando ${start}–${end} de ${total}` : 'Nenhum resultado'}</div>
+        <div class="table-pagination__btns">
+          <button class="pagination-btn" onclick="goPage(${page-1})" ${page === 1 ? 'disabled' : ''}><i data-lucide="chevron-left"></i></button>
+          ${Array.from({length: pages}, (_, i) => `<button class="pagination-btn ${i+1===page?'active':''}" onclick="goPage(${i+1})">${i+1}</button>`).join('')}
+          <button class="pagination-btn" onclick="goPage(${page+1})" ${page >= pages ? 'disabled' : ''}><i data-lucide="chevron-right"></i></button>
+        </div>`;
+      lucide.createIcons();
+    }
+
+    window.goPage = function(p) {
+      const pages = Math.ceil(currentList.length / PAGE_SIZE);
+      if (p < 1 || p > pages) return;
+      page = p;
+      render();
+    };
+
+    function attachEvents() {
+      // Toggle active
+      document.querySelectorAll('.prod-toggle').forEach(tog => {
+        tog.addEventListener('change', () => {
+          NeiaDB.Products.toggle(tog.dataset.id);
+          AdminShared.showToast('success', tog.checked ? 'Produto ativado!' : 'Produto desativado!');
+        });
+      });
+
+      // Delete
+      document.querySelectorAll('[data-delete]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const prod = NeiaDB.Products.getById(btn.dataset.delete);
+          AdminShared.showModal({
+            icon: '🗑️', title: 'Excluir Produto',
+            desc: `Tem certeza que deseja excluir "${prod?.name}"?`,
+            confirmText: 'Excluir',
+            onConfirm: () => {
+              NeiaDB.Products.remove(btn.dataset.delete);
+              AdminShared.showToast('success', 'Produto excluído com sucesso!');
+              selectedIds.delete(btn.dataset.delete);
+              page = 1;
+              render();
+              lucide.createIcons();
+            }
+          });
+        });
+      });
+
+      // Checkboxes
+      document.querySelectorAll('.prod-check').forEach(cb => {
+        cb.addEventListener('change', () => {
+          cb.checked ? selectedIds.add(cb.dataset.id) : selectedIds.delete(cb.dataset.id);
+          updateBulkBtn();
+          document.getElementById('check-all').checked = selectedIds.size === currentList.length;
+        });
+      });
+    }
+
+    function updateBulkBtn() {
+      const btn = document.getElementById('bulk-promo-btn');
+      if (btn) btn.style.display = selectedIds.size > 0 ? '' : 'none';
+    }
+
+    // Filters
+    ['prod-search', 'cat-filter', 'status-filter'].forEach(id => {
+      document.getElementById(id)?.addEventListener('input', () => { page = 1; render(); });
+    });
+
+    // Select all
+    document.getElementById('check-all')?.addEventListener('change', (e) => {
+      currentList.forEach(p => e.target.checked ? selectedIds.add(p.id) : selectedIds.delete(p.id));
+      render();
+    });
+
+    document.getElementById('select-all-btn')?.addEventListener('click', () => {
+      currentList.forEach(p => selectedIds.add(p.id));
+      render();
+    });
+
+    // Bulk promo
+    document.getElementById('bulk-promo-btn')?.addEventListener('click', () => {
+      document.getElementById('bulk-desc').textContent = `Aplicar desconto em ${selectedIds.size} produto(s) selecionado(s).`;
+      document.getElementById('bulk-modal').style.display = 'flex';
+    });
+
+    document.getElementById('bulk-cancel')?.addEventListener('click', () => {
+      document.getElementById('bulk-modal').style.display = 'none';
+    });
+
+    document.getElementById('bulk-apply')?.addEventListener('click', () => {
+      const disc = Number(document.getElementById('bulk-discount').value);
+      if (!disc || disc < 1 || disc > 99) { AdminShared.showToast('error', 'Desconto inválido', 'Informe um valor entre 1 e 99.'); return; }
+      NeiaDB.Products.applyBulkPromo([...selectedIds], disc);
+      AdminShared.showToast('success', 'Desconto aplicado!', `${disc}% de desconto em ${selectedIds.size} produto(s).`);
+      document.getElementById('bulk-modal').style.display = 'none';
+      selectedIds.clear();
+      render();
+    });
+
+    render();
+    lucide.createIcons();
+  </script>
+</body>
+</html>

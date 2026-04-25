@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Neia Admin</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+  <style>
+    body { background: none; }
+    .pw-toggle { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--color-text-muted); cursor: pointer; }
+    .pw-toggle:hover { color: var(--color-text); }
+    .pw-wrap { position: relative; }
+  </style>
+</head>
+<body class="admin-body">
+  <div class="login-page">
+    <div class="login-card">
+      <div class="login-card__header">
+        <div class="login-card__icon">
+          <i data-lucide="lock"></i>
+        </div>
+        <h1 class="login-card__title">Área Admin</h1>
+        <p class="login-card__subtitle">Neia Confecções — Painel de Gerenciamento</p>
+      </div>
+
+      <div id="login-error" class="login-error" style="display:none" role="alert">
+        <i data-lucide="alert-circle" style="width:16px;height:16px;flex-shrink:0"></i>
+        <span id="login-error-msg">Email ou senha incorretos.</span>
+      </div>
+
+      <form class="login-form" id="login-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="login-email">
+            Email <span class="required">*</span>
+          </label>
+          <input
+            type="email"
+            id="login-email"
+            class="form-input"
+            placeholder="admin@neiaconfeccoes.com.br"
+            autocomplete="email"
+            required
+          />
+          <span class="form-error" id="email-error" style="display:none"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-password">
+            Senha <span class="required">*</span>
+          </label>
+          <div class="pw-wrap">
+            <input
+              type="password"
+              id="login-password"
+              class="form-input"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              required
+              style="padding-right:2.75rem"
+            />
+            <button type="button" class="pw-toggle" id="pw-toggle" aria-label="Mostrar/ocultar senha">
+              <i data-lucide="eye" style="width:18px;height:18px"></i>
+            </button>
+          </div>
+          <span class="form-error" id="pw-error" style="display:none"></span>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--full" id="login-btn">
+          Entrar no Painel
+        </button>
+
+        <div style="text-align:center;margin-top:var(--space-md)">
+          <a href="../index.html" class="login-form__forgot">← Voltar ao site</a>
+        </div>
+      </form>
+
+      <div style="margin-top:var(--space-xl);padding:var(--space-md);background:rgba(201,168,76,0.08);border-radius:var(--radius-md);text-align:center;">
+        <p style="font-size:0.8125rem;color:var(--color-text-light)">
+          <strong>Demo:</strong> admin@neiaconfeccoes.com.br / admin123
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="../js/data.js"></script>
+  <script>
+    (function() {
+      // Redirect if already logged in
+      if (NeiaDB.Auth.isAuthenticated()) {
+        window.location.href = './dashboard.html';
+        return;
+      }
+
+      lucide.createIcons();
+
+      const form    = document.getElementById('login-form');
+      const emailIn = document.getElementById('login-email');
+      const pwIn    = document.getElementById('login-password');
+      const errBox  = document.getElementById('login-error');
+      const errMsg  = document.getElementById('login-error-msg');
+      const loginBtn = document.getElementById('login-btn');
+      const pwToggle = document.getElementById('pw-toggle');
+
+      // Password toggle
+      pwToggle.addEventListener('click', () => {
+        const show = pwIn.type === 'password';
+        pwIn.type = show ? 'text' : 'password';
+        pwToggle.innerHTML = show
+          ? '<i data-lucide="eye-off" style="width:18px;height:18px"></i>'
+          : '<i data-lucide="eye" style="width:18px;height:18px"></i>';
+        lucide.createIcons();
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        errBox.style.display = 'none';
+
+        const email = emailIn.value.trim();
+        const pw    = pwIn.value;
+
+        if (!email || !pw) {
+          errMsg.textContent = 'Preencha email e senha.';
+          errBox.style.display = 'flex';
+          return;
+        }
+
+        loginBtn.disabled = true;
+        loginBtn.innerHTML = '<span class="spinner spinner--sm spinner--white"></span> Entrando...';
+
+        setTimeout(() => {
+          const session = NeiaDB.Auth.login(email, pw);
+          if (session) {
+            window.location.href = './dashboard.html';
+          } else {
+            loginBtn.disabled = false;
+            loginBtn.textContent = 'Entrar no Painel';
+            errMsg.textContent = 'Email ou senha incorretos. Tente novamente.';
+            errBox.style.display = 'flex';
+            pwIn.value = '';
+            pwIn.focus();
+          }
+        }, 600);
+      });
+    })();
+  </script>
+</body>
+</html>

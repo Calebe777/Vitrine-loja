@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configurações — Neia Admin</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="sidebar-header">
+        <a href="./dashboard.html" class="sidebar-logo"><span class="sidebar-logo__icon">✦</span><span class="sidebar-logo__text">Neia Admin</span></a>
+        <button class="sidebar-toggle" id="sidebar-toggle"><i data-lucide="chevrons-left"></i></button>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-title">Menu Principal</div>
+        <a href="./dashboard.html" class="sidebar-nav-item" id="nav-dashboard"><i data-lucide="layout-dashboard"></i><span class="sidebar-nav-item__label">Dashboard</span></a>
+        <a href="./products.html" class="sidebar-nav-item" id="nav-products"><i data-lucide="package"></i><span class="sidebar-nav-item__label">Produtos</span></a>
+        <a href="./categories.html" class="sidebar-nav-item" id="nav-categories"><i data-lucide="tag"></i><span class="sidebar-nav-item__label">Categorias</span></a>
+        <a href="./banners.html" class="sidebar-nav-item" id="nav-banners"><i data-lucide="image"></i><span class="sidebar-nav-item__label">Banners</span></a>
+        <div class="sidebar-section-title">Configurações</div>
+        <a href="./store-info.html" class="sidebar-nav-item" id="nav-store"><i data-lucide="store"></i><span class="sidebar-nav-item__label">Info da Loja</span></a>
+        <a href="./settings.html" class="sidebar-nav-item" id="nav-settings"><i data-lucide="settings"></i><span class="sidebar-nav-item__label">Configurações</span></a>
+        <div class="sidebar-section-title">Acesso</div>
+        <a href="../index.html" class="sidebar-nav-item" target="_blank"><i data-lucide="external-link"></i><span class="sidebar-nav-item__label">Ver Site Público</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user__avatar" id="user-avatar">N</div>
+          <div class="sidebar-user__info"><span class="sidebar-user__name" id="user-name">Neia</span><span class="sidebar-user__role">Administradora</span></div>
+          <button class="sidebar-logout" id="logout-btn"><i data-lucide="log-out"></i></button>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <main class="admin-main">
+      <header class="admin-header">
+        <button class="admin-header__menu-btn" id="mobile-menu-btn"><i data-lucide="menu"></i></button>
+        <h1 class="admin-header__title">Configurações</h1>
+        <div class="admin-header__actions">
+          <a href="../index.html" class="admin-header__btn" target="_blank"><i data-lucide="external-link"></i></a>
+          <div class="admin-header__avatar" id="header-avatar">N</div>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <nav class="breadcrumb">
+          <div class="breadcrumb__item"><a href="./dashboard.html" class="breadcrumb__link">Dashboard</a><span class="breadcrumb__sep">/</span></div>
+          <div class="breadcrumb__item"><span class="breadcrumb__current">Configurações</span></div>
+        </nav>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-lg);align-items:start">
+
+          <!-- Alterar Senha -->
+          <div class="admin-form-card">
+            <div class="admin-section-title">Alterar Senha</div>
+            <form id="pw-form" novalidate style="display:flex;flex-direction:column;gap:var(--space-md)">
+              <div class="form-group">
+                <label class="form-label" for="pw-current">Senha Atual <span class="required">*</span></label>
+                <input type="password" id="pw-current" class="form-input" placeholder="••••••••" required autocomplete="current-password" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pw-new">Nova Senha <span class="required">*</span></label>
+                <input type="password" id="pw-new" class="form-input" placeholder="Mínimo 8 caracteres" required autocomplete="new-password" />
+                <p class="form-hint">Mínimo 8 caracteres</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pw-confirm">Confirmar Nova Senha <span class="required">*</span></label>
+                <input type="password" id="pw-confirm" class="form-input" placeholder="Repita a nova senha" required autocomplete="new-password" />
+              </div>
+              <button type="submit" class="btn btn--primary"><i data-lucide="lock"></i> Alterar Senha</button>
+            </form>
+          </div>
+
+          <!-- Template WhatsApp -->
+          <div class="admin-form-card">
+            <div class="admin-section-title">Mensagem WhatsApp</div>
+            <form id="wa-form" style="display:flex;flex-direction:column;gap:var(--space-md)">
+              <div class="form-group">
+                <label class="form-label" for="wa-template">Template da Mensagem</label>
+                <textarea id="wa-template" class="form-textarea" style="min-height:100px" placeholder="Olá! Vi o produto *$nome_produto* no site..."></textarea>
+                <p class="form-hint">
+                  Variáveis disponíveis:<br>
+                  <code style="background:var(--admin-bg);padding:2px 6px;border-radius:4px">$nome_produto</code>
+                  <code style="background:var(--admin-bg);padding:2px 6px;border-radius:4px;margin-left:4px">$preco</code>
+                </p>
+              </div>
+              <div style="background:var(--admin-bg);border-radius:var(--radius-md);padding:var(--space-md)">
+                <p style="font-size:.8125rem;font-weight:600;color:var(--admin-text-light);margin-bottom:var(--space-xs)">Prévia da mensagem:</p>
+                <p id="wa-preview" style="font-size:.875rem;color:var(--admin-text);white-space:pre-wrap"></p>
+              </div>
+              <button type="submit" class="btn btn--primary"><i data-lucide="save"></i> Salvar Template</button>
+            </form>
+          </div>
+
+          <!-- Modo Manutenção -->
+          <div class="admin-form-card">
+            <div class="admin-section-title">Modo Manutenção</div>
+            <div style="display:flex;flex-direction:column;gap:var(--space-lg)">
+              <div>
+                <label class="toggle-switch" style="gap:var(--space-md)">
+                  <input type="checkbox" id="maintenance-toggle">
+                  <span class="toggle-track"></span>
+                  <div>
+                    <div style="font-weight:600;color:var(--admin-text)">Ativar Modo Manutenção</div>
+                    <div style="font-size:.8125rem;color:var(--admin-text-light)">O site público exibirá uma página "Em breve"</div>
+                  </div>
+                </label>
+              </div>
+              <div class="login-error" id="maint-warning" style="display:none;background:rgba(255,152,0,.08);border-color:rgba(255,152,0,.3);color:var(--color-warning)">
+                <i data-lucide="alert-triangle" style="width:16px;height:16px"></i>
+                <span>O site estará inacessível para os visitantes enquanto o modo manutenção estiver ativo.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dados do Sistema -->
+          <div class="admin-form-card">
+            <div class="admin-section-title">Dados do Sistema</div>
+            <div style="display:flex;flex-direction:column;gap:var(--space-md)">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:var(--space-md);background:var(--admin-bg);border-radius:var(--radius-md)">
+                <div>
+                  <div style="font-weight:600;font-size:.875rem">Total de Produtos</div>
+                  <div style="font-size:1.25rem;font-weight:700;color:var(--admin-primary)" id="sys-products">—</div>
+                </div>
+                <i data-lucide="package" style="color:var(--admin-text-light)"></i>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:var(--space-md);background:var(--admin-bg);border-radius:var(--radius-md)">
+                <div>
+                  <div style="font-weight:600;font-size:.875rem">Total de Categorias</div>
+                  <div style="font-size:1.25rem;font-weight:700;color:var(--admin-primary)" id="sys-categories">—</div>
+                </div>
+                <i data-lucide="tag" style="color:var(--admin-text-light)"></i>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:var(--space-md);background:var(--admin-bg);border-radius:var(--radius-md)">
+                <div>
+                  <div style="font-weight:600;font-size:.875rem">Último login</div>
+                  <div style="font-size:.875rem;color:var(--admin-text-light)" id="sys-lastlogin">—</div>
+                </div>
+                <i data-lucide="clock" style="color:var(--admin-text-light)"></i>
+              </div>
+              <button class="btn btn--outline btn--sm" id="export-btn">
+                <i data-lucide="download"></i> Exportar Dados (JSON)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/admin-shared.js"></script>
+  <script>
+    AdminShared.requireAuth();
+    AdminShared.initSidebar('nav-settings');
+    AdminShared.initUser();
+
+    // ── Change Password ──
+    document.getElementById('pw-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const current  = document.getElementById('pw-current').value;
+      const newPw    = document.getElementById('pw-new').value;
+      const confirm  = document.getElementById('pw-confirm').value;
+
+      if (newPw !== confirm) { AdminShared.showToast('error', 'Senhas diferentes', 'A nova senha e a confirmação não coincidem.'); return; }
+
+      try {
+        NeiaDB.Auth.changePassword(current, newPw);
+        AdminShared.showToast('success', 'Senha alterada!', 'Sua senha foi atualizada com sucesso.');
+        document.getElementById('pw-form').reset();
+      } catch(err) {
+        AdminShared.showToast('error', 'Erro', err.message);
+      }
+    });
+
+    // ── WhatsApp Template ──
+    const store = NeiaDB.Store.get();
+    const waTemplate = document.getElementById('wa-template');
+    waTemplate.value = store.whatsapp_message || '';
+    updatePreview();
+
+    waTemplate.addEventListener('input', updatePreview);
+
+    function updatePreview() {
+      const tpl = waTemplate.value;
+      const preview = tpl
+        .replace('$nome_produto', 'Vestido Floral Midi')
+        .replace('$preco', 'R$ 149,90');
+      document.getElementById('wa-preview').textContent = preview;
+    }
+
+    document.getElementById('wa-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      NeiaDB.Store.set({ whatsapp_message: waTemplate.value.trim() });
+      AdminShared.showToast('success', 'Template salvo!');
+    });
+
+    // ── Maintenance Mode ──
+    const maintToggle = document.getElementById('maintenance-toggle');
+    const maintWarn   = document.getElementById('maint-warning');
+    maintToggle.checked = store.maintenance_mode;
+    if (store.maintenance_mode) maintWarn.style.display = 'flex';
+
+    maintToggle.addEventListener('change', () => {
+      NeiaDB.Store.set({ maintenance_mode: maintToggle.checked });
+      maintWarn.style.display = maintToggle.checked ? 'flex' : 'none';
+      AdminShared.showToast(
+        maintToggle.checked ? 'warning' : 'success',
+        maintToggle.checked ? 'Modo manutenção ativado' : 'Modo manutenção desativado',
+        maintToggle.checked ? 'O site público está inacessível.' : 'O site está acessível para visitantes.'
+      );
+      lucide.createIcons();
+    });
+
+    // ── System info ──
+    document.getElementById('sys-products').textContent   = NeiaDB.Products.getAll().length;
+    document.getElementById('sys-categories').textContent = NeiaDB.Categories.getAll().length;
+
+    const user = NeiaDB.Auth.getUser();
+    document.getElementById('sys-lastlogin').textContent = NeiaDB.Format.datetime(user?.last_login);
+
+    // ── Export Data ──
+    document.getElementById('export-btn').addEventListener('click', () => {
+      const data = {
+        store: NeiaDB.Store.get(),
+        categories: NeiaDB.Categories.getAll(),
+        products: NeiaDB.Products.getAll(),
+        banners: NeiaDB.Banners.getAll(),
+        exported_at: new Date().toISOString()
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `neia-backup-${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      AdminShared.showToast('success', 'Backup exportado!', 'O arquivo JSON foi baixado.');
+    });
+
+    lucide.createIcons();
+  </script>
+</body>
+</html>

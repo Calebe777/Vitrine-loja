@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Categorias — Neia Admin</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="sidebar-header">
+        <a href="./dashboard.html" class="sidebar-logo"><span class="sidebar-logo__icon">✦</span><span class="sidebar-logo__text">Neia Admin</span></a>
+        <button class="sidebar-toggle" id="sidebar-toggle"><i data-lucide="chevrons-left"></i></button>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-title">Menu Principal</div>
+        <a href="./dashboard.html" class="sidebar-nav-item" id="nav-dashboard"><i data-lucide="layout-dashboard"></i><span class="sidebar-nav-item__label">Dashboard</span></a>
+        <a href="./products.html" class="sidebar-nav-item" id="nav-products"><i data-lucide="package"></i><span class="sidebar-nav-item__label">Produtos</span></a>
+        <a href="./categories.html" class="sidebar-nav-item" id="nav-categories"><i data-lucide="tag"></i><span class="sidebar-nav-item__label">Categorias</span></a>
+        <a href="./banners.html" class="sidebar-nav-item" id="nav-banners"><i data-lucide="image"></i><span class="sidebar-nav-item__label">Banners</span></a>
+        <div class="sidebar-section-title">Configurações</div>
+        <a href="./store-info.html" class="sidebar-nav-item" id="nav-store"><i data-lucide="store"></i><span class="sidebar-nav-item__label">Info da Loja</span></a>
+        <a href="./settings.html" class="sidebar-nav-item" id="nav-settings"><i data-lucide="settings"></i><span class="sidebar-nav-item__label">Configurações</span></a>
+        <div class="sidebar-section-title">Acesso</div>
+        <a href="../index.html" class="sidebar-nav-item" target="_blank"><i data-lucide="external-link"></i><span class="sidebar-nav-item__label">Ver Site Público</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user__avatar" id="user-avatar">N</div>
+          <div class="sidebar-user__info"><span class="sidebar-user__name" id="user-name">Neia</span><span class="sidebar-user__role">Administradora</span></div>
+          <button class="sidebar-logout" id="logout-btn"><i data-lucide="log-out"></i></button>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <main class="admin-main">
+      <header class="admin-header">
+        <button class="admin-header__menu-btn" id="mobile-menu-btn"><i data-lucide="menu"></i></button>
+        <h1 class="admin-header__title">Categorias</h1>
+        <div class="admin-header__actions">
+          <a href="../index.html" class="admin-header__btn" target="_blank"><i data-lucide="external-link"></i></a>
+          <div class="admin-header__avatar" id="header-avatar">N</div>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <div class="admin-page-header">
+          <div>
+            <nav class="breadcrumb">
+              <div class="breadcrumb__item"><a href="./dashboard.html" class="breadcrumb__link">Dashboard</a><span class="breadcrumb__sep">/</span></div>
+              <div class="breadcrumb__item"><span class="breadcrumb__current">Categorias</span></div>
+            </nav>
+            <h2 class="admin-page-title">Gerenciar Categorias</h2>
+          </div>
+          <button class="btn btn--primary" id="new-cat-btn"><i data-lucide="plus"></i> Nova Categoria</button>
+        </div>
+
+        <div class="admin-table-wrap">
+          <div style="overflow-x:auto">
+            <table class="admin-table" id="cat-table">
+              <thead>
+                <tr>
+                  <th style="width:56px">Ícone</th>
+                  <th>Nome</th>
+                  <th>Descrição</th>
+                  <th>Produtos</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="cat-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Category Modal -->
+  <div id="cat-modal" class="modal-backdrop" style="display:none" role="dialog" aria-modal="true" aria-labelledby="cat-modal-title">
+    <div class="modal" style="max-width:520px">
+      <h2 class="modal__title" id="cat-modal-title" style="text-align:left;margin-bottom:var(--space-xl)">Nova Categoria</h2>
+      <form id="cat-form" novalidate>
+        <div style="display:flex;flex-direction:column;gap:var(--space-md)">
+          <div class="form-group">
+            <label class="form-label" for="cat-name">Nome <span class="required">*</span></label>
+            <input type="text" id="cat-name" class="form-input" placeholder="Ex: Feminino" required />
+            <span class="form-error" id="cat-name-error" style="display:none"></span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-md)">
+            <div class="form-group">
+              <label class="form-label" for="cat-icon">URL do Ícone</label>
+              <input type="url" id="cat-icon" class="form-input" placeholder="https://..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cat-order">Ordem</label>
+              <input type="number" id="cat-order" class="form-input" min="1" value="1" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cat-desc">Descrição curta</label>
+            <input type="text" id="cat-desc" class="form-input" placeholder="Moda feminina para todas as ocasiões" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Status</label>
+            <label class="toggle-switch">
+              <input type="checkbox" id="cat-active" checked>
+              <span class="toggle-track"></span>
+              <span class="toggle-label">Categoria Ativa</span>
+            </label>
+          </div>
+        </div>
+        <div class="modal__actions" style="margin-top:var(--space-xl)">
+          <button type="button" class="btn btn--ghost" id="cat-modal-cancel">Cancelar</button>
+          <button type="submit" class="btn btn--primary" id="cat-save-btn"><i data-lucide="save"></i> Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div id="modal-backdrop" class="modal-backdrop" style="display:none">
+    <div class="modal">
+      <div class="modal__icon" id="modal-icon">⚠️</div>
+      <h2 class="modal__title" id="modal-title"></h2>
+      <p class="modal__desc" id="modal-desc"></p>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" id="modal-cancel">Cancelar</button>
+        <button class="btn btn--danger" id="modal-confirm">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/admin-shared.js"></script>
+  <script>
+    AdminShared.requireAuth();
+    AdminShared.initSidebar('nav-categories');
+    AdminShared.initUser();
+
+    let editCatId = null;
+
+    function renderCategories() {
+      const tbody = document.getElementById('cat-tbody');
+      const cats = NeiaDB.Categories.getAll();
+
+      if (!cats.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:var(--space-2xl);color:var(--admin-text-light)">Nenhuma categoria cadastrada.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = cats.map(c => {
+        const count = NeiaDB.Categories.countProducts(c.id);
+        return `
+          <tr>
+            <td style="text-align:center">
+              ${c.icon_url 
+                ? `<img src="${c.icon_url}" style="width:32px;height:32px;object-fit:contain">` 
+                : `<i data-lucide="tag" style="color:var(--admin-text-light)"></i>`}
+            </td>
+            <td><strong>${c.name}</strong></td>
+            <td style="color:var(--admin-text-light)">${c.description || '—'}</td>
+            <td>
+              <span class="badge badge--neutral">${count} produto${count !== 1 ? 's' : ''}</span>
+            </td>
+            <td>
+              <label class="toggle-switch">
+                <input type="checkbox" class="cat-toggle" data-id="${c.id}" ${c.is_active ? 'checked' : ''}>
+                <span class="toggle-track"></span>
+              </label>
+            </td>
+            <td>
+              <div class="table-actions">
+                <button class="table-action-btn" data-edit="${c.id}" title="Editar"><i data-lucide="pencil"></i></button>
+                <button class="table-action-btn table-action-btn--danger" data-delete="${c.id}" title="Excluir"><i data-lucide="trash-2"></i></button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Events
+      tbody.querySelectorAll('.cat-toggle').forEach(tog => {
+        tog.addEventListener('change', () => {
+          NeiaDB.Categories.update(tog.dataset.id, { is_active: tog.checked });
+          AdminShared.showToast('success', tog.checked ? 'Categoria ativada!' : 'Categoria desativada!');
+        });
+      });
+
+      tbody.querySelectorAll('[data-edit]').forEach(btn => {
+        btn.addEventListener('click', () => openEdit(btn.dataset.edit));
+      });
+
+      tbody.querySelectorAll('[data-delete]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cat = NeiaDB.Categories.getById(btn.dataset.delete);
+          AdminShared.showModal({
+            icon: '🗑️', title: 'Excluir Categoria',
+            desc: `Excluir "${cat?.name}"? Categorias com produtos vinculados não podem ser excluídas.`,
+            confirmText: 'Excluir',
+            onConfirm: () => {
+              try {
+                NeiaDB.Categories.remove(btn.dataset.delete);
+                AdminShared.showToast('success', 'Categoria excluída!');
+                renderCategories();
+              } catch(err) {
+                AdminShared.showToast('error', 'Não foi possível excluir', err.message);
+              }
+              lucide.createIcons();
+            }
+          });
+        });
+      });
+
+      lucide.createIcons();
+    }
+
+    function openModal(catId) {
+      editCatId = catId || null;
+      const modal = document.getElementById('cat-modal');
+      const title = document.getElementById('cat-modal-title');
+
+      if (catId) {
+        const cat = NeiaDB.Categories.getById(catId);
+        title.textContent = 'Editar Categoria';
+        document.getElementById('cat-name').value = cat.name || '';
+        document.getElementById('cat-icon').value = cat.icon_url || '';
+        document.getElementById('cat-order').value = cat.sort_order || 1;
+        document.getElementById('cat-desc').value = cat.description || '';
+        document.getElementById('cat-active').checked = cat.is_active !== false;
+      } else {
+        title.textContent = 'Nova Categoria';
+        document.getElementById('cat-form').reset();
+        document.getElementById('cat-active').checked = true;
+      }
+
+      modal.style.display = 'flex';
+      document.getElementById('cat-name').focus();
+    }
+
+    function openEdit(id) { openModal(id); }
+
+    function closeModal() {
+      document.getElementById('cat-modal').style.display = 'none';
+      editCatId = null;
+    }
+
+    document.getElementById('new-cat-btn').addEventListener('click', () => openModal(null));
+    document.getElementById('cat-modal-cancel').addEventListener('click', closeModal);
+    document.getElementById('cat-modal').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeModal(); });
+
+    document.getElementById('cat-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameValid = AdminShared.validateField(document.getElementById('cat-name'), { required: true });
+      if (!nameValid) return;
+
+      const data = {
+        name: document.getElementById('cat-name').value.trim(),
+        slug: NeiaDB.Format.slug(document.getElementById('cat-name').value.trim()),
+        icon_url: document.getElementById('cat-icon').value.trim(),
+        sort_order: parseInt(document.getElementById('cat-order').value) || 1,
+        description: document.getElementById('cat-desc').value.trim(),
+        is_active: document.getElementById('cat-active').checked
+      };
+
+      if (editCatId) {
+        NeiaDB.Categories.update(editCatId, data);
+        AdminShared.showToast('success', 'Categoria atualizada!');
+      } else {
+        NeiaDB.Categories.create(data);
+        AdminShared.showToast('success', 'Categoria criada!');
+      }
+
+      closeModal();
+      renderCategories();
+      lucide.createIcons();
+    });
+
+    renderCategories();
+    lucide.createIcons();
+  </script>
+</body>
+</html>

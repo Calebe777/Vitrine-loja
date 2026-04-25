@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Banners — Neia Admin</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+  <style>
+    .banner-preview-card {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--admin-border);
+      background: var(--admin-card-bg);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition-base);
+    }
+    .banner-preview-card:hover { transform: translateY(-3px); }
+    .banner-thumb {
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.875rem;
+      letter-spacing: 0.05em;
+      position: relative;
+    }
+    .banner-thumb-content {
+      text-align: center; padding: var(--space-md); z-index: 1; position: relative;
+    }
+    .banner-thumb-title { font-size: 1.125rem; font-weight: 700; color: #fff; font-family: var(--font-display); }
+    .banner-thumb-sub { font-size: 0.8125rem; color: rgba(255,255,255,0.75); margin-top: 4px; }
+    .banner-info { padding: var(--space-md) var(--space-lg); }
+    .banner-info-title { font-weight: 600; margin-bottom: var(--space-xs); }
+    .banner-info-actions { display: flex; gap: var(--space-xs); align-items:center; justify-content:space-between; margin-top: var(--space-sm); }
+    .banners-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-lg); }
+  </style>
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="sidebar-header">
+        <a href="./dashboard.html" class="sidebar-logo"><span class="sidebar-logo__icon">✦</span><span class="sidebar-logo__text">Neia Admin</span></a>
+        <button class="sidebar-toggle" id="sidebar-toggle"><i data-lucide="chevrons-left"></i></button>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-title">Menu Principal</div>
+        <a href="./dashboard.html" class="sidebar-nav-item" id="nav-dashboard"><i data-lucide="layout-dashboard"></i><span class="sidebar-nav-item__label">Dashboard</span></a>
+        <a href="./products.html" class="sidebar-nav-item" id="nav-products"><i data-lucide="package"></i><span class="sidebar-nav-item__label">Produtos</span></a>
+        <a href="./categories.html" class="sidebar-nav-item" id="nav-categories"><i data-lucide="tag"></i><span class="sidebar-nav-item__label">Categorias</span></a>
+        <a href="./banners.html" class="sidebar-nav-item" id="nav-banners"><i data-lucide="image"></i><span class="sidebar-nav-item__label">Banners</span></a>
+        <div class="sidebar-section-title">Configurações</div>
+        <a href="./store-info.html" class="sidebar-nav-item" id="nav-store"><i data-lucide="store"></i><span class="sidebar-nav-item__label">Info da Loja</span></a>
+        <a href="./settings.html" class="sidebar-nav-item" id="nav-settings"><i data-lucide="settings"></i><span class="sidebar-nav-item__label">Configurações</span></a>
+        <div class="sidebar-section-title">Acesso</div>
+        <a href="../index.html" class="sidebar-nav-item" target="_blank"><i data-lucide="external-link"></i><span class="sidebar-nav-item__label">Ver Site Público</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user__avatar" id="user-avatar">N</div>
+          <div class="sidebar-user__info"><span class="sidebar-user__name" id="user-name">Neia</span><span class="sidebar-user__role">Administradora</span></div>
+          <button class="sidebar-logout" id="logout-btn"><i data-lucide="log-out"></i></button>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <main class="admin-main">
+      <header class="admin-header">
+        <button class="admin-header__menu-btn" id="mobile-menu-btn"><i data-lucide="menu"></i></button>
+        <h1 class="admin-header__title">Banners / Hero</h1>
+        <div class="admin-header__actions">
+          <a href="../index.html" class="admin-header__btn" target="_blank"><i data-lucide="external-link"></i></a>
+          <div class="admin-header__avatar" id="header-avatar">N</div>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <div class="admin-page-header">
+          <div>
+            <nav class="breadcrumb">
+              <div class="breadcrumb__item"><a href="./dashboard.html" class="breadcrumb__link">Dashboard</a><span class="breadcrumb__sep">/</span></div>
+              <div class="breadcrumb__item"><span class="breadcrumb__current">Banners</span></div>
+            </nav>
+            <h2 class="admin-page-title">Gerenciar Banners</h2>
+            <p class="admin-page-subtitle">Até 5 banners no carrossel da página inicial</p>
+          </div>
+          <button class="btn btn--primary" id="new-banner-btn" id="new-banner-btn"><i data-lucide="plus"></i> Novo Banner</button>
+        </div>
+
+        <div class="banners-grid" id="banners-grid"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Banner Modal -->
+  <div id="banner-modal" class="modal-backdrop" style="display:none" role="dialog" aria-modal="true">
+    <div class="modal" style="max-width:620px;overflow-y:auto;max-height:90vh">
+      <h2 class="modal__title" id="banner-modal-title" style="text-align:left;margin-bottom:var(--space-xl)">Novo Banner</h2>
+      <form id="banner-form" novalidate style="display:flex;flex-direction:column;gap:var(--space-md)">
+        <div class="form-group">
+          <label class="form-label" for="b-label">Rótulo (pequeno texto acima do título)</label>
+          <input type="text" id="b-label" class="form-input" placeholder="Ex: Nova Coleção" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="b-title">Título <span class="required">*</span></label>
+          <input type="text" id="b-title" class="form-input" placeholder="Elegância que transforma" required />
+          <span class="form-error" id="b-title-error" style="display:none"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="b-subtitle">Subtítulo</label>
+          <input type="text" id="b-subtitle" class="form-input" placeholder="Descubra peças únicas para todos os momentos" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-md)">
+          <div class="form-group">
+            <label class="form-label" for="b-cta">Texto do Botão 1</label>
+            <input type="text" id="b-cta" class="form-input" placeholder="Ver Coleção" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="b-cta-link">Link do Botão 1</label>
+            <input type="text" id="b-cta-link" class="form-input" placeholder="#catalogo" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="b-cta2">Texto do Botão 2</label>
+            <input type="text" id="b-cta2" class="form-input" placeholder="Fale Conosco" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="b-cta2-link">Link do Botão 2</label>
+            <input type="text" id="b-cta2-link" class="form-input" placeholder="#contato" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="b-gradient">Gradiente de Fundo (sem imagem)</label>
+          <input type="text" id="b-gradient" class="form-input" placeholder="linear-gradient(135deg, #3D1525, #8C3A52)" />
+          <p class="form-hint">Use quando não houver imagem de fundo</p>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Imagem de Fundo</label>
+          <div class="image-uploader" id="banner-uploader">
+            <div class="image-uploader__icon"><i data-lucide="upload-cloud"></i></div>
+            <div class="image-uploader__title">Arraste ou clique para selecionar</div>
+            <div class="image-uploader__desc">JPG, PNG ou WebP • Máx 5MB • Recomendado: 1920×700</div>
+            <input type="file" accept="image/jpeg,image/png,image/webp">
+          </div>
+          <div class="image-preview" id="banner-uploader-preview" style="display:none">
+            <img src="" alt="Banner preview" class="image-preview__thumb">
+            <div class="image-preview__info">
+              <div class="image-preview__name">—</div>
+              <div class="image-preview__size">—</div>
+            </div>
+            <button type="button" class="image-preview__remove"><i data-lucide="x"></i></button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-md)">
+          <div class="form-group">
+            <label class="form-label">Status</label>
+            <label class="toggle-switch">
+              <input type="checkbox" id="b-active" checked>
+              <span class="toggle-track"></span>
+              <span class="toggle-label">Banner Ativo</span>
+            </label>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="b-order">Ordem</label>
+            <input type="number" id="b-order" class="form-input" min="1" value="1" />
+          </div>
+        </div>
+        <div class="modal__actions" style="margin-top:var(--space-md)">
+          <button type="button" class="btn btn--ghost" id="banner-modal-cancel">Cancelar</button>
+          <button type="submit" class="btn btn--primary"><i data-lucide="save"></i> Salvar Banner</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div id="modal-backdrop" class="modal-backdrop" style="display:none">
+    <div class="modal">
+      <div class="modal__icon" id="modal-icon">⚠️</div>
+      <h2 class="modal__title" id="modal-title"></h2>
+      <p class="modal__desc" id="modal-desc"></p>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" id="modal-cancel">Cancelar</button>
+        <button class="btn btn--danger" id="modal-confirm">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/admin-shared.js"></script>
+  <script>
+    AdminShared.requireAuth();
+    AdminShared.initSidebar('nav-banners');
+    AdminShared.initUser();
+
+    let editBannerId = null;
+    let bannerImageUrl = null;
+
+    function renderBanners() {
+      const grid = document.getElementById('banners-grid');
+      const banners = NeiaDB.Banners.getAll();
+
+      if (!banners.length) {
+        grid.innerHTML = '<div class="empty-state"><div class="empty-state__icon">🖼️</div><h3 class="empty-state__title">Nenhum banner cadastrado</h3><p class="empty-state__desc">Crie banners para o carrossel da página inicial</p></div>';
+        return;
+      }
+
+      grid.innerHTML = banners.map(b => {
+        const bg = b.image_url ? `url('${b.image_url}') center/cover` : (b.bg_gradient || 'linear-gradient(135deg,#3D1525,#8C3A52)');
+        return `
+          <div class="banner-preview-card">
+            <div class="banner-thumb" style="background:${bg}">
+              <div class="banner-thumb-content">
+                ${b.label ? `<div style="font-size:.75rem;letter-spacing:.2em;color:var(--color-primary);text-transform:uppercase;margin-bottom:4px">${b.label}</div>` : ''}
+                <div class="banner-thumb-title">${b.title}</div>
+                ${b.subtitle ? `<div class="banner-thumb-sub">${b.subtitle}</div>` : ''}
+              </div>
+            </div>
+            <div class="banner-info">
+              <div class="banner-info-title">${b.title}</div>
+              <div style="font-size:.8125rem;color:var(--admin-text-light)">Ordem: ${b.sort_order} &nbsp;•&nbsp; ${b.is_active ? '✓ Ativo' : '✕ Inativo'}</div>
+              <div class="banner-info-actions">
+                <label class="toggle-switch">
+                  <input type="checkbox" class="banner-toggle" data-id="${b.id}" ${b.is_active ? 'checked' : ''}>
+                  <span class="toggle-track"></span>
+                  <span class="toggle-label" style="font-size:.8125rem">Ativo</span>
+                </label>
+                <div style="display:flex;gap:.25rem">
+                  <button class="table-action-btn" data-edit="${b.id}" title="Editar"><i data-lucide="pencil"></i></button>
+                  <button class="table-action-btn table-action-btn--danger" data-delete="${b.id}" title="Excluir"><i data-lucide="trash-2"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.banner-toggle').forEach(tog => {
+        tog.addEventListener('change', () => {
+          NeiaDB.Banners.toggle(tog.dataset.id);
+          AdminShared.showToast('success', tog.checked ? 'Banner ativado!' : 'Banner desativado!');
+        });
+      });
+
+      grid.querySelectorAll('[data-edit]').forEach(btn => {
+        btn.addEventListener('click', () => openBannerModal(btn.dataset.edit));
+      });
+
+      grid.querySelectorAll('[data-delete]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const b = NeiaDB.Banners.getById(btn.dataset.delete);
+          AdminShared.showModal({
+            icon: '🗑️', title: 'Excluir Banner',
+            desc: `Excluir o banner "${b?.title}"?`,
+            confirmText: 'Excluir',
+            onConfirm: () => {
+              NeiaDB.Banners.remove(btn.dataset.delete);
+              AdminShared.showToast('success', 'Banner excluído!');
+              renderBanners();
+              lucide.createIcons();
+            }
+          });
+        });
+      });
+
+      lucide.createIcons();
+    }
+
+    function openBannerModal(id) {
+      editBannerId = id || null;
+      bannerImageUrl = null;
+
+      const modal = document.getElementById('banner-modal');
+      document.getElementById('banner-modal-title').textContent = id ? 'Editar Banner' : 'Novo Banner';
+
+      if (id) {
+        const b = NeiaDB.Banners.getById(id);
+        if (b) {
+          document.getElementById('b-label').value = b.label || '';
+          document.getElementById('b-title').value = b.title || '';
+          document.getElementById('b-subtitle').value = b.subtitle || '';
+          document.getElementById('b-cta').value = b.cta_text || '';
+          document.getElementById('b-cta-link').value = b.cta_link || '';
+          document.getElementById('b-cta2').value = b.cta2_text || '';
+          document.getElementById('b-cta2-link').value = b.cta2_link || '';
+          document.getElementById('b-gradient').value = b.bg_gradient || '';
+          document.getElementById('b-active').checked = b.is_active !== false;
+          document.getElementById('b-order').value = b.sort_order || 1;
+          bannerImageUrl = b.image_url || null;
+          if (b.image_url) {
+            const prev = document.getElementById('banner-uploader-preview');
+            prev.style.display = 'flex';
+            prev.querySelector('.image-preview__thumb').src = b.image_url;
+            prev.querySelector('.image-preview__name').textContent = 'Imagem atual';
+            prev.querySelector('.image-preview__size').textContent = '';
+          }
+        }
+      } else {
+        document.getElementById('banner-form').reset();
+        document.getElementById('b-active').checked = true;
+        document.getElementById('banner-uploader-preview').style.display = 'none';
+      }
+
+      modal.style.display = 'flex';
+    }
+
+    document.getElementById('new-banner-btn').addEventListener('click', () => openBannerModal(null));
+    document.getElementById('banner-modal-cancel').addEventListener('click', () => {
+      document.getElementById('banner-modal').style.display = 'none';
+    });
+    document.getElementById('banner-modal').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) document.getElementById('banner-modal').style.display = 'none';
+    });
+
+    AdminShared.initImageUploader('banner-uploader', (dataUrl) => { bannerImageUrl = dataUrl; });
+
+    document.getElementById('banner-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const titleOk = AdminShared.validateField(document.getElementById('b-title'), { required: true });
+      if (!titleOk) return;
+
+      const data = {
+        label:      document.getElementById('b-label').value.trim(),
+        title:      document.getElementById('b-title').value.trim(),
+        subtitle:   document.getElementById('b-subtitle').value.trim(),
+        cta_text:   document.getElementById('b-cta').value.trim(),
+        cta_link:   document.getElementById('b-cta-link').value.trim() || '#catalogo',
+        cta2_text:  document.getElementById('b-cta2').value.trim(),
+        cta2_link:  document.getElementById('b-cta2-link').value.trim(),
+        bg_gradient:document.getElementById('b-gradient').value.trim(),
+        is_active:  document.getElementById('b-active').checked,
+        sort_order: parseInt(document.getElementById('b-order').value) || 1,
+        image_url:  bannerImageUrl || ''
+      };
+
+      if (editBannerId) {
+        NeiaDB.Banners.update(editBannerId, data);
+        AdminShared.showToast('success', 'Banner atualizado!');
+      } else {
+        const allBanners = NeiaDB.Banners.getAll();
+        if (allBanners.length >= 5) { AdminShared.showToast('warning', 'Limite atingido', 'Máximo de 5 banners no carrossel.'); return; }
+        NeiaDB.Banners.create(data);
+        AdminShared.showToast('success', 'Banner criado!');
+      }
+
+      document.getElementById('banner-modal').style.display = 'none';
+      renderBanners();
+      lucide.createIcons();
+    });
+
+    renderBanners();
+    lucide.createIcons();
+  </script>
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Produto — Neia Confecções</title>
+  <meta name="description" content="Detalhes do produto da Neia Confecções." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/site.css" />
+  <style>
+    .product-details-wrap {
+      padding: var(--space-3xl) 0;
+      background: var(--color-bg);
+      min-height: 80vh;
+    }
+    .product-gui {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .product-gui {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+    .product-gui__image-box {
+      position: relative;
+      border-radius: var(--radius-2xl);
+      overflow: hidden;
+      background: var(--color-bg-alt);
+      aspect-ratio: 4/5;
+      box-shadow: var(--shadow-sm);
+    }
+    .product-gui__image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .product-gui__emoji {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      width: 100%;
+      height: 100%;
+      color: var(--color-text-muted);
+    }
+    .product-gui__promo-badge {
+      position: absolute;
+      top: var(--space-md);
+      left: var(--space-md);
+      background: var(--color-error);
+      color: #fff;
+      font-size: 0.875rem;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      box-shadow: 0 4px 12px rgba(229,57,53,0.3);
+    }
+    
+    .product-gui__info {
+      display: flex;
+      flex-direction: column;
+    }
+    .product-gui__bread {
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .product-gui__title {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--color-text);
+      margin-bottom: var(--space-md);
+    }
+    .product-gui__pricing {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .product-gui__price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--color-primary-dark);
+    }
+    .product-gui__price.promo {
+      color: var(--color-error);
+    }
+    .product-gui__price-old {
+      font-size: 1.125rem;
+      color: var(--color-text-muted);
+      text-decoration: line-through;
+    }
+
+    .product-gui__selector {
+      margin-bottom: var(--space-lg);
+    }
+    .product-gui__selector-title {
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--space-sm);
+      color: var(--color-text-light);
+    }
+    .product-gui__options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .product-gui__option {
+      border: 1px solid var(--color-border);
+      background: transparent;
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--color-text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .product-gui__option:hover {
+      border-color: var(--color-primary);
+    }
+    .product-gui__option.selected {
+      background: var(--color-primary);
+      color: #fff;
+      border-color: var(--color-primary);
+      font-weight: 500;
+    }
+
+    .product-gui__desc {
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--color-text-light);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .product-gui__actions {
+      display: flex;
+      gap: var(--space-md);
+      margin-top: auto;
+    }
+    .product-gui__buy-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      background: var(--color-whatsapp);
+      color: #fff;
+      font-size: 1.125rem;
+      font-weight: 600;
+      padding: 16px 24px;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(37,211,102,0.3);
+      cursor: pointer;
+      border: none;
+    }
+    .product-gui__buy-btn:hover {
+      background: var(--color-whatsapp-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37,211,102,0.4);
+    }
+    
+    .loading-state, .error-state {
+      text-align: center;
+      padding: 4rem 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar" role="banner">
+    <div class="navbar__container">
+      <a href="index.html" class="navbar__logo">
+        <span class="navbar__logo-icon">✦</span>
+        <span class="navbar__logo-text">Neia Confecções</span>
+      </a>
+      <nav class="navbar__links">
+        <a href="index.html#inicio" class="navbar__link">Início</a>
+        <a href="index.html#categorias" class="navbar__link">Categorias</a>
+        <a href="index.html#catalogo" class="navbar__link">Catálogo</a>
+        <a href="index.html#sobre" class="navbar__link">Sobre</a>
+      </nav>
+      <a href="index.html#catalogo" class="navbar__hamburger" style="font-size:24px;text-decoration:none;color:inherit;"><i data-lucide="arrow-left"></i></a>
+    </div>
+  </header>
+
+  <main role="main" class="product-details-wrap">
+    <div class="container" id="product-container">
+      <div class="loading-state">Carregando produto...</div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <span class="footer-logo__icon">✦</span>
+            <span class="footer-logo__text">Neia Confecções</span>
+          </a>
+          <p class="footer-tagline">Elegância para toda a família.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Neia Confecções — Todos os direitos reservados</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script>
+    lucide.createIcons();
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const productId = urlParams.get('id');
+      const container = document.getElementById('product-container');
+      
+      if (!productId) {
+        container.innerHTML = '<div class="error-state"><h2>Produto não encontrado</h2><a href="index.html#catalogo" class="btn btn--primary" style="margin-top:20px;">Voltar ao Catálogo</a></div>';
+        return;
+      }
+
+      const product = NeiaDB.Products.getById(productId);
+      
+      if (!product || !product.is_active) {
+        container.innerHTML = '<div class="error-state"><h2>Produto indisponível ou não encontrado</h2><a href="index.html#catalogo" class="btn btn--primary" style="margin-top:20px;">Voltar ao Catálogo</a></div>';
+        return;
+      }
+
+      const category = NeiaDB.Categories.getById(product.category_id);
+      
+      // Store user selections
+      let selectedSize = '';
+      let selectedColor = '';
+
+      window.selectOption = function(type, val, el) {
+        if (type === 'size') selectedSize = val;
+        if (type === 'color') selectedColor = val;
+        
+        // Update UI
+        const siblings = el.parentElement.querySelectorAll('.product-gui__option');
+        siblings.forEach(s => s.classList.remove('selected'));
+        el.classList.add('selected');
+        
+        updateWhatsAppLink();
+      }
+
+      function updateWhatsAppLink() {
+        const store = NeiaDB.Store.get();
+        let msg = (store.whatsapp_message || 'Olá! Gostaria de informações sobre o produto $nome_produto.')
+          .replace('$nome_produto', product.name);
+          
+        if (selectedSize) msg += `\nTamanho escolhido: ${selectedSize}`;
+        if (selectedColor) msg += `\nCor escolhida: ${selectedColor}`;
+        
+        const price = product.is_promo && product.promo_price ? product.promo_price : product.price;
+        msg += `\nPreço: ${NeiaDB.Format.currency(price)}`;
+        
+        const url = `https://wa.me/${store.whatsapp}?text=${encodeURIComponent(msg)}`;
+        document.getElementById('buy-wpp-btn').href = url;
+      }
+
+      function render() {
+        document.title = `${product.name} — Neia Confecções`;
+        
+        const hasSizes = product.sizes && product.sizes.length > 0;
+        const hasColors = product.colors && product.colors.length > 0;
+        
+        const priceHTML = product.is_promo && product.promo_price 
+          ? `<span class="product-gui__price-old">${NeiaDB.Format.currency(product.price)}</span>
+             <span class="product-gui__price promo">${NeiaDB.Format.currency(product.promo_price)}</span>`
+          : `<span class="product-gui__price">${NeiaDB.Format.currency(product.price)}</span>`;
+
+        container.innerHTML = `
+          <div class="product-gui reveal visible">
+            <div class="product-gui__image-box">
+              ${product.is_promo ? '<div class="product-gui__promo-badge">PROMO</div>' : ''}
+              ${product.image_url 
+                ? `<img src="${product.image_url}" class="product-gui__image" alt="${product.image_alt || product.name}">`
+                : `<div class="product-gui__emoji"><i data-lucide="package" style="width:80px;height:80px"></i></div>`
+              }
+            </div>
+            
+            <div class="product-gui__info">
+              <div class="product-gui__bread">${category ? category.name : 'Loja'} / ${product.name}</div>
+              <h1 class="product-gui__title">${product.name}</h1>
+              
+              <div class="product-gui__pricing">
+                ${priceHTML}
+              </div>
+              
+              <p class="product-gui__desc">${product.description || 'Um item maravilhoso do nosso catálogo. Garanta já o seu chamando no WhatsApp.'}</p>
+              
+              ${hasSizes ? `
+                <div class="product-gui__selector">
+                  <div class="product-gui__selector-title">Escolha o Tamanho:</div>
+                  <div class="product-gui__options">
+                    ${product.sizes.map(s => `<button class="product-gui__option" onclick="selectOption('size', '${s}', this)">${s}</button>`).join('')}
+                  </div>
+                </div>
+              ` : ''}
+              
+              ${hasColors ? `
+                <div class="product-gui__selector">
+                  <div class="product-gui__selector-title">Escolha a Cor:</div>
+                  <div class="product-gui__options">
+                    ${product.colors.map(c => `<button class="product-gui__option" onclick="selectOption('color', '${c}', this)">${c}</button>`).join('')}
+                  </div>
+                </div>
+              ` : ''}
+              
+              <div class="product-gui__actions">
+                <a href="#" id="buy-wpp-btn" target="_blank" rel="noopener noreferrer" class="product-gui__buy-btn">
+                  Comprar
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+        
+        lucide.createIcons();
+        updateWhatsAppLink(); // Set initial link
+      }
+
+      render();
+    });
+  </script>
+</body>
+</html>

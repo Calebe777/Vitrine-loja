@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Produto — Neia Admin</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="sidebar-header">
+        <a href="./dashboard.html" class="sidebar-logo"><span class="sidebar-logo__icon">✦</span><span class="sidebar-logo__text">Neia Admin</span></a>
+        <button class="sidebar-toggle" id="sidebar-toggle"><i data-lucide="chevrons-left"></i></button>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-title">Menu Principal</div>
+        <a href="./dashboard.html" class="sidebar-nav-item" id="nav-dashboard"><i data-lucide="layout-dashboard"></i><span class="sidebar-nav-item__label">Dashboard</span></a>
+        <a href="./products.html" class="sidebar-nav-item" id="nav-products"><i data-lucide="package"></i><span class="sidebar-nav-item__label">Produtos</span></a>
+        <a href="./categories.html" class="sidebar-nav-item" id="nav-categories"><i data-lucide="tag"></i><span class="sidebar-nav-item__label">Categorias</span></a>
+        <a href="./banners.html" class="sidebar-nav-item" id="nav-banners"><i data-lucide="image"></i><span class="sidebar-nav-item__label">Banners</span></a>
+        <div class="sidebar-section-title">Configurações</div>
+        <a href="./store-info.html" class="sidebar-nav-item" id="nav-store"><i data-lucide="store"></i><span class="sidebar-nav-item__label">Info da Loja</span></a>
+        <a href="./settings.html" class="sidebar-nav-item" id="nav-settings"><i data-lucide="settings"></i><span class="sidebar-nav-item__label">Configurações</span></a>
+        <div class="sidebar-section-title">Acesso</div>
+        <a href="../index.html" class="sidebar-nav-item" target="_blank"><i data-lucide="external-link"></i><span class="sidebar-nav-item__label">Ver Site Público</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user__avatar" id="user-avatar">N</div>
+          <div class="sidebar-user__info"><span class="sidebar-user__name" id="user-name">Neia</span><span class="sidebar-user__role">Administradora</span></div>
+          <button class="sidebar-logout" id="logout-btn"><i data-lucide="log-out"></i></button>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <main class="admin-main">
+      <header class="admin-header">
+        <button class="admin-header__menu-btn" id="mobile-menu-btn"><i data-lucide="menu"></i></button>
+        <h1 class="admin-header__title" id="page-title">Novo Produto</h1>
+        <div class="admin-header__actions">
+          <a href="../index.html" class="admin-header__btn" target="_blank"><i data-lucide="external-link"></i></a>
+          <div class="admin-header__avatar" id="header-avatar">N</div>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <div class="admin-page-header">
+          <nav class="breadcrumb">
+            <div class="breadcrumb__item"><a href="./dashboard.html" class="breadcrumb__link">Dashboard</a><span class="breadcrumb__sep">/</span></div>
+            <div class="breadcrumb__item"><a href="./products.html" class="breadcrumb__link">Produtos</a><span class="breadcrumb__sep">/</span></div>
+            <div class="breadcrumb__item"><span class="breadcrumb__current" id="breadcrumb-current">Novo</span></div>
+          </nav>
+        </div>
+
+        <form id="product-form" novalidate>
+          <div class="admin-form-card">
+            <div class="admin-section-title">Informações do Produto</div>
+
+            <div class="admin-form-grid" style="gap:var(--space-lg)">
+              <!-- Nome -->
+              <div class="form-group admin-form-full">
+                <label class="form-label" for="prod-name">Nome do Produto <span class="required">*</span></label>
+                <input type="text" id="prod-name" class="form-input" placeholder="Ex: Vestido Floral Midi" required />
+                <span class="form-error" id="prod-name-error" style="display:none"></span>
+              </div>
+
+              <!-- Categoria -->
+              <div class="form-group">
+                <label class="form-label" for="prod-category">Categoria <span class="required">*</span></label>
+                <select id="prod-category" class="form-select" required>
+                  <option value="">Selecione uma categoria</option>
+                </select>
+                <span class="form-error" id="prod-category-error" style="display:none"></span>
+              </div>
+
+
+
+              <!-- Tamanhos e Cores -->
+              <div class="form-group admin-form-full">
+                <label class="form-label" for="prod-sizes">Tamanhos (separados por vírgula)</label>
+                <input type="text" id="prod-sizes" class="form-input" placeholder="Ex: P, M, G, GG ou 38, 40, 42" />
+                <p class="form-hint">Deixe em branco se for tamanho único não ou não se aplicar ao produto.</p>
+              </div>
+              <div class="form-group admin-form-full">
+                <label class="form-label" for="prod-colors">Cores disponíveis (separadas por vírgula)</label>
+                <input type="text" id="prod-colors" class="form-input" placeholder="Ex: Rose Gold, Preto, Nude" />
+              </div>
+
+              <!-- Preço -->
+              <div class="form-group">
+                <label class="form-label" for="prod-price">Preço (R$) <span class="required">*</span></label>
+                <input type="number" id="prod-price" class="form-input" placeholder="189.90" min="0" step="0.01" required />
+                <span class="form-error" id="prod-price-error" style="display:none"></span>
+              </div>
+
+              <!-- Promoção Toggle -->
+              <div class="form-group" style="justify-content:center">
+                <label class="form-label">Produto em Promoção</label>
+                <label class="toggle-switch" style="margin-top:var(--space-xs)">
+                  <input type="checkbox" id="prod-is-promo">
+                  <span class="toggle-track"></span>
+                  <span class="toggle-label">Ativar promoção</span>
+                </label>
+              </div>
+
+              <!-- Preço Promo -->
+              <div class="form-group" id="promo-price-group" style="display:none">
+                <label class="form-label" for="prod-promo-price">Preço Promocional (R$)</label>
+                <input type="number" id="prod-promo-price" class="form-input" placeholder="149.90" min="0" step="0.01" />
+                <span class="form-error" id="prod-promo-price-error" style="display:none"></span>
+              </div>
+
+              <!-- Datas de promoção -->
+              <div class="form-group" id="promo-dates-group" style="display:none">
+                <label class="form-label" for="prod-promo-start">Início da Promoção</label>
+                <input type="date" id="prod-promo-start" class="form-input" />
+              </div>
+              <div class="form-group" id="promo-end-group" style="display:none">
+                <label class="form-label" for="prod-promo-end">Fim da Promoção</label>
+                <input type="date" id="prod-promo-end" class="form-input" />
+              </div>
+
+              <!-- Descrição -->
+              <div class="form-group admin-form-full">
+                <label class="form-label" for="prod-description">Descrição</label>
+                <textarea id="prod-description" class="form-textarea" placeholder="Descreva o produto, material, cores disponíveis..."></textarea>
+              </div>
+
+              <!-- Status -->
+              <div class="form-group">
+                <label class="form-label">Status</label>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="prod-active" checked>
+                  <span class="toggle-track"></span>
+                  <span class="toggle-label">Produto Ativo (visível no site)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image Upload -->
+          <div class="admin-form-card" style="margin-top:var(--space-lg)">
+            <div class="admin-section-title">Imagem do Produto</div>
+
+            <div class="image-uploader" id="image-uploader">
+              <div class="image-uploader__icon"><i data-lucide="upload-cloud"></i></div>
+              <div class="image-uploader__title">Arraste uma imagem ou clique para selecionar</div>
+              <div class="image-uploader__desc">A imagem será comprimida automaticamente para melhor desempenho</div>
+              <div class="image-uploader__hint">Formatos: JPG, PNG, WebP &nbsp;•&nbsp; Máximo: 5MB</div>
+              <input type="file" accept="image/jpeg,image/png,image/webp" aria-label="Upload de imagem do produto">
+            </div>
+
+            <div class="image-preview" id="image-uploader-preview" style="display:none">
+              <img src="" alt="Preview" class="image-preview__thumb" id="preview-thumb">
+              <div class="image-preview__info">
+                <div class="image-preview__name" id="preview-name">—</div>
+                <div class="image-preview__size" id="preview-size">—</div>
+              </div>
+              <button type="button" class="image-preview__remove" id="remove-image" aria-label="Remover imagem">
+                <i data-lucide="x"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="form-actions">
+            <a href="./products.html" class="btn btn--ghost">Cancelar</a>
+            <button type="submit" class="btn btn--primary" id="save-btn">
+              <i data-lucide="save"></i> Salvar Produto
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/admin-shared.js"></script>
+  <script>
+    AdminShared.requireAuth();
+    AdminShared.initSidebar('nav-products');
+    AdminShared.initUser();
+
+    const editId = AdminShared.getParam('id');
+    let imageDataUrl = null;
+    let existingProduct = null;
+
+    // Set page title
+    if (editId) {
+      document.getElementById('page-title').textContent = 'Editar Produto';
+      document.getElementById('breadcrumb-current').textContent = 'Editar';
+    }
+
+    // Populate categories
+    const catSelect = document.getElementById('prod-category');
+    NeiaDB.Categories.getAll().forEach(c => {
+      catSelect.innerHTML += `<option value="${c.id}">${c.name}</option>`;
+    });
+
+    // Load existing data
+    if (editId) {
+      existingProduct = NeiaDB.Products.getById(editId);
+      if (existingProduct) {
+        document.getElementById('prod-name').value = existingProduct.name || '';
+        document.getElementById('prod-category').value = existingProduct.category_id || '';
+
+        document.getElementById('prod-sizes').value = (existingProduct.sizes || []).join(', ');
+        document.getElementById('prod-colors').value = (existingProduct.colors || []).join(', ');
+        document.getElementById('prod-price').value = existingProduct.price || '';
+        document.getElementById('prod-description').value = existingProduct.description || '';
+        document.getElementById('prod-active').checked = existingProduct.is_active !== false;
+        document.getElementById('prod-is-promo').checked = existingProduct.is_promo;
+        document.getElementById('prod-promo-price').value = existingProduct.promo_price || '';
+        document.getElementById('prod-promo-start').value = existingProduct.promo_start ? existingProduct.promo_start.substring(0,10) : '';
+        document.getElementById('prod-promo-end').value = existingProduct.promo_end ? existingProduct.promo_end.substring(0,10) : '';
+
+        if (existingProduct.is_promo) {
+          document.getElementById('promo-price-group').style.display = '';
+          document.getElementById('promo-dates-group').style.display = '';
+          document.getElementById('promo-end-group').style.display = '';
+        }
+
+        if (existingProduct.image_url) {
+          imageDataUrl = existingProduct.image_url;
+          const preview = document.getElementById('image-uploader-preview');
+          preview.style.display = 'flex';
+          document.getElementById('preview-thumb').src = existingProduct.image_url;
+          document.getElementById('preview-name').textContent = 'Imagem atual';
+          document.getElementById('preview-size').textContent = '';
+        }
+      }
+    }
+
+    // Promo toggle
+    document.getElementById('prod-is-promo').addEventListener('change', (e) => {
+      const show = e.target.checked;
+      ['promo-price-group','promo-dates-group','promo-end-group'].forEach(id => {
+        document.getElementById(id).style.display = show ? '' : 'none';
+      });
+    });
+
+    // Image uploader
+    AdminShared.initImageUploader('image-uploader', (dataUrl) => {
+      imageDataUrl = dataUrl;
+    });
+
+    document.getElementById('remove-image').addEventListener('click', () => {
+      imageDataUrl = null;
+    });
+
+    // Form submit
+    document.getElementById('product-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const nameValid  = AdminShared.validateField(document.getElementById('prod-name'), { required: true });
+      const catValid   = AdminShared.validateField(document.getElementById('prod-category'), { required: true });
+      const priceValid = AdminShared.validateField(document.getElementById('prod-price'), { required: true, min: 0 });
+
+      if (!nameValid || !catValid || !priceValid) {
+        AdminShared.showToast('error', 'Campos obrigatórios', 'Preencha todos os campos marcados com *');
+        return;
+      }
+
+      const isPromo = document.getElementById('prod-is-promo').checked;
+      const promoPrice = document.getElementById('prod-promo-price').value;
+
+      if (isPromo && !promoPrice) {
+        AdminShared.showToast('error', 'Preço promocional', 'Informe o preço em promoção.');
+        return;
+      }
+
+      const data = {
+        name: document.getElementById('prod-name').value.trim(),
+        slug: NeiaDB.Format.slug(document.getElementById('prod-name').value.trim()),
+        category_id: document.getElementById('prod-category').value,
+
+        price: parseFloat(document.getElementById('prod-price').value),
+        promo_price: isPromo && promoPrice ? parseFloat(promoPrice) : null,
+        is_promo: isPromo,
+        promo_start: document.getElementById('prod-promo-start').value || null,
+        promo_end: document.getElementById('prod-promo-end').value || null,
+        description: document.getElementById('prod-description').value.trim(),
+        sizes: document.getElementById('prod-sizes').value.split(',').map(s => s.trim()).filter(Boolean),
+        colors: document.getElementById('prod-colors').value.split(',').map(c => c.trim()).filter(Boolean),
+        is_active: document.getElementById('prod-active').checked,
+        image_url: imageDataUrl || (existingProduct?.image_url || ''),
+        image_alt: document.getElementById('prod-name').value.trim()
+      };
+
+      const saveBtn = document.getElementById('save-btn');
+      saveBtn.disabled = true;
+      saveBtn.innerHTML = '<span class="spinner spinner--sm spinner--white"></span> Salvando...';
+
+      setTimeout(() => {
+        try {
+          if (editId) {
+            NeiaDB.Products.update(editId, data);
+            AdminShared.showToast('success', 'Produto atualizado!', 'As alterações foram salvas.');
+          } else {
+            NeiaDB.Products.create(data);
+            AdminShared.showToast('success', 'Produto criado!', 'O produto foi adicionado ao catálogo.');
+          }
+          setTimeout(() => window.location.href = './products.html', 1200);
+        } catch(err) {
+          AdminShared.showToast('error', 'Erro ao salvar', err.message);
+          saveBtn.disabled = false;
+          saveBtn.innerHTML = '<i data-lucide="save"></i> Salvar Produto';
+          lucide.createIcons();
+        }
+      }, 500);
+    });
+
+    lucide.createIcons();
+  </script>
+</body>
+</html>

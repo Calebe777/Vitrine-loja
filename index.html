@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neia Confecções — Moda com Elegância</title>
+  <meta name="description" content="Descubra a moda feminina, masculina e infantil da Neia Confecções. Mais de 15 anos trazendo elegância e estilo para você. Compre pelo WhatsApp!" />
+  <meta property="og:title" content="Neia Confecções — Moda com Elegância" />
+  <meta property="og:description" content="Vitrine digital da Neia Confecções. Explore nosso catálogo e fale conosco pelo WhatsApp." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="navbar" id="navbar" role="banner">
+    <div class="navbar__container">
+      <a href="#inicio" class="navbar__logo" aria-label="Neia Confecções — Página inicial">
+        <span class="navbar__logo-icon">✦</span>
+        <span class="navbar__logo-text">Neia Confecções</span>
+      </a>
+
+      <nav class="navbar__links" role="navigation" aria-label="Navegação principal">
+        <a href="#inicio" class="navbar__link" id="nav-inicio">Início</a>
+        <a href="#categorias" class="navbar__link" id="nav-categorias">Categorias</a>
+        <a href="#catalogo" class="navbar__link" id="nav-catalogo">Catálogo</a>
+        <a href="#sobre" class="navbar__link" id="nav-sobre">Sobre</a>
+        <a href="#contato" class="navbar__link navbar__link--cta" id="nav-whatsapp">
+          <i data-lucide="message-circle"></i>
+          WhatsApp
+        </a>
+      </nav>
+
+      <button class="navbar__hamburger" id="hamburger-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Menu mobile">
+      <a href="#inicio" class="mobile-menu__link" id="mob-inicio">Início</a>
+      <a href="#categorias" class="mobile-menu__link" id="mob-categorias">Categorias</a>
+      <a href="#catalogo" class="mobile-menu__link" id="mob-catalogo">Catálogo</a>
+      <a href="#sobre" class="mobile-menu__link" id="mob-sobre">Sobre a Loja</a>
+      <a href="#contato" class="mobile-menu__link mobile-menu__link--whatsapp" id="mob-whatsapp">
+        <i data-lucide="message-circle"></i>
+        Falar no WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <main role="main">
+
+    <!-- ===================== HERO BANNER ===================== -->
+    <section class="hero" id="inicio" aria-label="Banner principal">
+      <div class="hero__slider" id="hero-slider">
+        <!-- Slides injected by JS -->
+      </div>
+      <div class="hero__overlay"></div>
+      <div class="hero__content">
+        <p class="hero__label" id="hero-label">Nova Coleção</p>
+        <h1 class="hero__title" id="hero-title">Elegância que<br>transforma</h1>
+        <p class="hero__subtitle" id="hero-subtitle">Descubra peças únicas para todos os momentos</p>
+        <div class="hero__actions">
+          <a href="#catalogo" class="btn btn--primary btn--lg" id="hero-cta">Ver Coleção</a>
+          <a href="#" class="btn btn--outline-white btn--lg" id="hero-cta-whatsapp">Fale Conosco</a>
+        </div>
+      </div>
+      <div class="hero__indicators" id="hero-indicators" role="tablist" aria-label="Banners"></div>
+      <button class="hero__arrow hero__arrow--prev" id="hero-prev" aria-label="Banner anterior">
+        <i data-lucide="chevron-left"></i>
+      </button>
+      <button class="hero__arrow hero__arrow--next" id="hero-next" aria-label="Próximo banner">
+        <i data-lucide="chevron-right"></i>
+      </button>
+    </section>
+
+    <!-- ===================== CATEGORIAS ===================== -->
+    <section class="section categories-section" id="categorias" aria-labelledby="categorias-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">Explore</p>
+          <h2 class="section-title" id="categorias-title">Nossas Categorias</h2>
+          <p class="section-desc">Encontre o estilo perfeito para cada momento</p>
+        </div>
+        <div class="categories-grid" id="categories-grid">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CATÁLOGO ===================== -->
+    <section class="section catalog-section" id="catalogo" aria-labelledby="catalogo-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">Produtos</p>
+          <h2 class="section-title" id="catalogo-title">Nosso Catálogo</h2>
+          <p class="section-desc">Clique em qualquer produto para falar com a gente no WhatsApp</p>
+        </div>
+
+        <!-- Search & Filter -->
+        <div class="catalog-controls">
+          <div class="search-bar" role="search">
+            <i data-lucide="search" class="search-bar__icon" aria-hidden="true"></i>
+            <input
+              type="search"
+              class="search-bar__input"
+              id="product-search"
+              placeholder="Buscar produto..."
+              aria-label="Buscar produtos"
+              autocomplete="off"
+            />
+            <button class="search-bar__clear" id="search-clear" aria-label="Limpar busca" style="display:none">
+              <i data-lucide="x"></i>
+            </button>
+          </div>
+          <div class="category-tabs" role="tablist" aria-label="Filtro por categoria" id="category-tabs">
+            <button class="tab-btn tab-btn--active" role="tab" aria-selected="true" data-filter="all" id="tab-all">
+              Todos
+              <span class="tab-count" id="count-all">0</span>
+            </button>
+            <!-- Dynamic tabs injected by JS -->
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="product-grid" aria-live="polite" aria-label="Grade de produtos">
+          <!-- Injected by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="catalog-empty" style="display:none" role="status">
+          <div class="empty-state__icon"><i data-lucide="search" style="width:48px;height:48px"></i></div>
+          <h3 class="empty-state__title">Nenhum produto encontrado</h3>
+          <p class="empty-state__desc">Tente buscar por outro termo ou explore outras categorias</p>
+          <button class="btn btn--primary" id="reset-search">Ver todos os produtos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SOBRE A LOJA ===================== -->
+    <section class="section about-section" id="sobre" aria-labelledby="sobre-title">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-content">
+            <p class="section-label">Nossa História</p>
+            <h2 class="section-title" id="sobre-title">Sobre a Loja</h2>
+            <p class="about-text" id="about-text">
+              Há mais de 15 anos trazendo moda com elegância e carinho para nossas clientes.
+              A Neia Confecções nasceu do sonho de oferecer roupas bonitas, de qualidade e com preços justos
+              para toda a família.
+            </p>
+
+            <div class="about-info">
+              <div class="info-item" id="store-address-block">
+                <div class="info-item__icon" aria-hidden="true">
+                  <i data-lucide="map-pin"></i>
+                </div>
+                <div>
+                  <strong>Endereço</strong>
+                  <p id="store-address">Rua Exemplo, 123 — Centro, Cidade/SP</p>
+                  <a href="#" id="maps-link" class="link-muted" target="_blank" rel="noopener noreferrer">
+                    Ver no Google Maps <i data-lucide="external-link" style="width:12px;height:12px"></i>
+                  </a>
+                </div>
+              </div>
+              <div class="info-item">
+                <div class="info-item__icon" aria-hidden="true">
+                  <i data-lucide="phone"></i>
+                </div>
+                <div>
+                  <strong>Telefone</strong>
+                  <p id="store-phone">(11) 99999-9999</p>
+                </div>
+              </div>
+              <div class="info-item">
+                <div class="info-item__icon" aria-hidden="true">
+                  <i data-lucide="clock"></i>
+                </div>
+                <div>
+                  <strong>Horário de Funcionamento</strong>
+                  <ul class="hours-list" id="store-hours-list">
+                    <!-- Injected by JS -->
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-map">
+            <iframe
+              id="store-map"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.1975!2d-46.6564386!3d-23.5614!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDMzJzQxLjAiUyA0NsKwMzknMjMuMiJX!5e0!3m2!1spt-BR!2sbr!4v1682000000000"
+              width="100%"
+              height="100%"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Localização da Neia Confecções no Google Maps"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer" id="contato" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#inicio" class="footer-logo" aria-label="Neia Confecções">
+            <span class="footer-logo__icon">✦</span>
+            <span class="footer-logo__text">Neia Confecções</span>
+          </a>
+          <p class="footer-tagline">Elegância para toda a família.</p>
+          <div class="footer-socials" id="footer-socials">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h3 class="footer-section-title">Navegação</h3>
+          <ul class="footer-nav">
+            <li><a href="#inicio" class="footer-link">Início</a></li>
+            <li><a href="#categorias" class="footer-link">Categorias</a></li>
+            <li><a href="#catalogo" class="footer-link">Catálogo</a></li>
+            <li><a href="#sobre" class="footer-link">Sobre a Loja</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h3 class="footer-section-title">Contato</h3>
+          <ul class="footer-contact-list">
+            <li class="footer-contact-item" id="footer-phone-item">
+              <i data-lucide="phone" aria-hidden="true"></i>
+              <a href="#" id="footer-phone" class="footer-link">(11) 99999-9999</a>
+            </li>
+            <li class="footer-contact-item" id="footer-email-item">
+              <i data-lucide="mail" aria-hidden="true"></i>
+              <a href="#" id="footer-email" class="footer-link">contato@neiaconfeccoes.com.br</a>
+            </li>
+            <li class="footer-contact-item" id="footer-whatsapp-item">
+              <i data-lucide="message-circle" aria-hidden="true"></i>
+              <a href="#" id="footer-whatsapp-link" class="footer-link footer-link--whatsapp" target="_blank" rel="noopener noreferrer">
+                Falar no WhatsApp
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p id="footer-copyright">© 2026 Neia Confecções — Todos os direitos reservados</p>
+        <a href="/admin/" class="footer-admin-link" aria-label="Acesso ao painel administrativo">
+          Área Admin
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp FAB -->
+  <a
+    href="#"
+    class="whatsapp-fab"
+    id="whatsapp-fab"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Falar com a Neia Confecções no WhatsApp"
+    title="Falar no WhatsApp"
+  >
+    <svg class="whatsapp-fab__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    <span class="whatsapp-fab__pulse"></span>
+    <span class="whatsapp-fab__tooltip">Falar no WhatsApp</span>
+  </a>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="back-to-top" aria-label="Voltar ao topo" style="display:none">
+    <i data-lucide="chevron-up"></i>
+  </button>
+
+  <!-- Maintenance Mode Overlay -->
+  <div class="maintenance-overlay" id="maintenance-overlay" style="display:none" role="alert" aria-live="assertive">
+    <div class="maintenance-content">
+      <div class="maintenance-icon"><i data-lucide="wrench" style="width:48px;height:48px"></i></div>
+      <h1 class="maintenance-title">Em Manutenção</h1>
+      <p class="maintenance-desc">Estamos melhorando nossa loja para você. Voltamos em breve!</p>
+      <a href="#" class="btn btn--primary" id="maintenance-whatsapp">
+        <i data-lucide="message-circle"></i>
+        Falar no WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

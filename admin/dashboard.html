@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Neia Admin</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="admin-body">
+
+  <div class="admin-layout">
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" id="admin-sidebar" role="navigation" aria-label="Menu administrativo">
+      <div class="sidebar-header">
+        <a href="./dashboard.html" class="sidebar-logo">
+          <span class="sidebar-logo__icon">✦</span>
+          <span class="sidebar-logo__text">Neia Admin</span>
+        </a>
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Recolher menu">
+          <i data-lucide="chevrons-left"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="sidebar-section-title">Menu Principal</div>
+
+        <a href="./dashboard.html" class="sidebar-nav-item active" id="nav-dashboard">
+          <i data-lucide="layout-dashboard"></i>
+          <span class="sidebar-nav-item__label">Dashboard</span>
+        </a>
+        <a href="./products.html" class="sidebar-nav-item" id="nav-products">
+          <i data-lucide="package"></i>
+          <span class="sidebar-nav-item__label">Produtos</span>
+          <span class="sidebar-nav-item__badge" id="promo-badge" style="display:none">●</span>
+        </a>
+        <a href="./categories.html" class="sidebar-nav-item" id="nav-categories">
+          <i data-lucide="tag"></i>
+          <span class="sidebar-nav-item__label">Categorias</span>
+        </a>
+        <a href="./banners.html" class="sidebar-nav-item" id="nav-banners">
+          <i data-lucide="image"></i>
+          <span class="sidebar-nav-item__label">Banners</span>
+        </a>
+
+        <div class="sidebar-section-title">Configurações</div>
+
+        <a href="./store-info.html" class="sidebar-nav-item" id="nav-store">
+          <i data-lucide="store"></i>
+          <span class="sidebar-nav-item__label">Info da Loja</span>
+        </a>
+        <a href="./settings.html" class="sidebar-nav-item" id="nav-settings">
+          <i data-lucide="settings"></i>
+          <span class="sidebar-nav-item__label">Configurações</span>
+        </a>
+
+        <div class="sidebar-section-title">Acesso</div>
+
+        <a href="../index.html" class="sidebar-nav-item" target="_blank" id="nav-site">
+          <i data-lucide="external-link"></i>
+          <span class="sidebar-nav-item__label">Ver Site Público</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user__avatar" id="user-avatar">N</div>
+          <div class="sidebar-user__info">
+            <span class="sidebar-user__name" id="user-name">Neia</span>
+            <span class="sidebar-user__role">Administradora</span>
+          </div>
+          <button class="sidebar-logout" id="logout-btn" aria-label="Sair do painel">
+            <i data-lucide="log-out"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Sidebar mobile overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main" id="admin-main">
+      <header class="admin-header">
+        <button class="admin-header__menu-btn" id="mobile-menu-btn" aria-label="Abrir menu">
+          <i data-lucide="menu"></i>
+        </button>
+        <h1 class="admin-header__title" id="page-title">Dashboard</h1>
+        <div class="admin-header__actions">
+          <a href="../index.html" class="admin-header__btn" target="_blank" title="Ver site público" aria-label="Ver site público">
+            <i data-lucide="external-link"></i>
+          </a>
+          <div class="admin-header__avatar" id="header-avatar" title="Usuário">N</div>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <!-- BREADCRUMB -->
+        <nav class="breadcrumb" aria-label="Localização">
+          <div class="breadcrumb__item">
+            <span class="breadcrumb__current">Dashboard</span>
+          </div>
+        </nav>
+
+        <!-- Stats Cards -->
+        <div class="dashboard-stats" id="dashboard-stats">
+          <div class="stat-card stat-card--primary">
+            <div class="stat-card__icon"><i data-lucide="package"></i></div>
+            <div class="stat-card__value" id="stat-products">0</div>
+            <div class="stat-card__label">Produtos Ativos</div>
+          </div>
+          <div class="stat-card stat-card--accent">
+            <div class="stat-card__icon"><i data-lucide="tag"></i></div>
+            <div class="stat-card__value" id="stat-categories">0</div>
+            <div class="stat-card__label">Categorias Ativas</div>
+          </div>
+          <div class="stat-card stat-card--success">
+            <div class="stat-card__icon"><i data-lucide="percent"></i></div>
+            <div class="stat-card__value" id="stat-promos">0</div>
+            <div class="stat-card__label">Em Promoção</div>
+          </div>
+          <div class="stat-card stat-card--info">
+            <div class="stat-card__icon"><i data-lucide="image"></i></div>
+            <div class="stat-card__value" id="stat-banners">0</div>
+            <div class="stat-card__label">Banners Ativos</div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div style="margin-bottom:var(--space-md)">
+          <h2 style="font-size:0.875rem;font-weight:600;color:var(--admin-text-light);text-transform:uppercase;letter-spacing:.1em;margin-bottom:var(--space-md)">Atalhos Rápidos</h2>
+        </div>
+        <div class="quick-actions" id="quick-actions">
+          <a href="./product-form.html" class="quick-action-card">
+            <div class="quick-action-card__icon"><i data-lucide="plus-circle"></i></div>
+            <div class="quick-action-card__label">Novo Produto</div>
+            <div class="quick-action-card__desc">Adicionar ao catálogo</div>
+          </a>
+          <a href="./categories.html" class="quick-action-card">
+            <div class="quick-action-card__icon"><i data-lucide="folder-plus"></i></div>
+            <div class="quick-action-card__label">Nova Categoria</div>
+            <div class="quick-action-card__desc">Organizar produtos</div>
+          </a>
+          <a href="./banners.html" class="quick-action-card">
+            <div class="quick-action-card__icon"><i data-lucide="image-plus"></i></div>
+            <div class="quick-action-card__label">Editar Banner</div>
+            <div class="quick-action-card__desc">Hero do site público</div>
+          </a>
+          <a href="./store-info.html" class="quick-action-card">
+            <div class="quick-action-card__icon"><i data-lucide="building"></i></div>
+            <div class="quick-action-card__label">Info da Loja</div>
+            <div class="quick-action-card__desc">Horários, endereço</div>
+          </a>
+        </div>
+
+        <!-- Recent Products Table -->
+        <div class="admin-table-wrap" style="margin-top:var(--space-2xl)">
+          <div class="table-toolbar">
+            <div class="table-toolbar__title">Últimos Produtos Cadastrados</div>
+            <div class="table-toolbar__actions">
+              <a href="./products.html" class="btn btn--outline btn--sm">Ver Todos</a>
+              <a href="./product-form.html" class="btn btn--primary btn--sm">+ Novo</a>
+            </div>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="admin-table" id="recent-table" aria-label="Produtos recentes">
+              <thead>
+                <tr>
+                  <th style="width:56px">IMG</th>
+                  <th>Nome</th>
+                  <th>Categoria</th>
+                  <th>Preço</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="recent-tbody">
+                <tr><td colspan="6" style="text-align:center;padding:var(--space-2xl);color:var(--admin-text-light)">Carregando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Confirm Modal -->
+  <div id="modal-backdrop" class="modal-backdrop" style="display:none" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal__icon" id="modal-icon">⚠️</div>
+      <h2 class="modal__title" id="modal-title"></h2>
+      <p class="modal__desc" id="modal-desc"></p>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" id="modal-cancel">Cancelar</button>
+        <button class="btn btn--danger" id="modal-confirm">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/admin-shared.js"></script>
+  <script>
+    (function() {
+      AdminShared.requireAuth();
+      AdminShared.initSidebar('nav-dashboard');
+      AdminShared.initUser();
+
+      function loadStats() {
+        document.getElementById('stat-products').textContent   = NeiaDB.Products.getActive().length;
+        document.getElementById('stat-categories').textContent = NeiaDB.Categories.getActive().length;
+        document.getElementById('stat-promos').textContent     = NeiaDB.Products.getPromos().length;
+        document.getElementById('stat-banners').textContent    = NeiaDB.Banners.getActive().length;
+      }
+
+      function loadRecentProducts() {
+        const tbody = document.getElementById('recent-tbody');
+        const products = NeiaDB.Products.getAll().slice(0, 8);
+        if (!products.length) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:var(--space-2xl);color:var(--admin-text-light)">Nenhum produto cadastrado.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = products.map(p => {
+          const cat = NeiaDB.Categories.getById(p.category_id);
+          return `
+            <tr>
+              <td>
+                <div class="table-img">
+                  ${p.image_url ? `<img src="${p.image_url}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;border-radius:var(--radius-md)">` : `<i data-lucide="package" style="color:var(--admin-text-light)"></i>`}
+                </div>
+              </td>
+              <td>
+                <strong>${p.name}</strong>
+                ${p.is_promo ? '<span class="badge badge--promo" style="margin-left:6px;font-size:10px">PROMO</span>' : ''}
+              </td>
+              <td style="color:var(--admin-text-light)">${cat ? cat.name : '—'}</td>
+              <td>
+                ${p.is_promo && p.promo_price
+                  ? `<span style="text-decoration:line-through;color:var(--admin-text-light);font-size:.8rem">${NeiaDB.Format.currency(p.price)}</span> <strong style="color:var(--color-error)">${NeiaDB.Format.currency(p.promo_price)}</strong>`
+                  : `<strong>${NeiaDB.Format.currency(p.price)}</strong>`
+                }
+              </td>
+              <td>
+                <span class="status-dot status-dot--${p.is_active ? 'active' : 'inactive'}">
+                  ${p.is_active ? 'Ativo' : 'Inativo'}
+                </span>
+              </td>
+              <td>
+                <div class="table-actions">
+                  <a href="./product-form.html?id=${p.id}" class="table-action-btn" title="Editar">
+                    <i data-lucide="pencil"></i>
+                  </a>
+                  <button class="table-action-btn table-action-btn--danger" title="Excluir" data-delete="${p.id}">
+                    <i data-lucide="trash-2"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        // Delete button actions
+        tbody.querySelectorAll('[data-delete]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.delete;
+            const prod = NeiaDB.Products.getById(id);
+            AdminShared.showModal({
+              icon: '🗑️',
+              title: 'Excluir Produto',
+              desc: `Tem certeza que deseja excluir "${prod?.name}"? Esta ação não pode ser desfeita.`,
+              confirmText: 'Excluir',
+              onConfirm: () => {
+                NeiaDB.Products.remove(id);
+                AdminShared.showToast('success', 'Produto excluído!');
+                loadStats();
+                loadRecentProducts();
+                lucide.createIcons();
+              }
+            });
+          });
+        });
+
+        lucide.createIcons();
+      }
+
+      loadStats();
+      loadRecentProducts();
+      lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>

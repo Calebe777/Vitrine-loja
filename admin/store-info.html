@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Info da Loja — Neia Admin</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="sidebar-header">
+        <a href="./dashboard.html" class="sidebar-logo"><span class="sidebar-logo__icon">✦</span><span class="sidebar-logo__text">Neia Admin</span></a>
+        <button class="sidebar-toggle" id="sidebar-toggle"><i data-lucide="chevrons-left"></i></button>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-title">Menu Principal</div>
+        <a href="./dashboard.html" class="sidebar-nav-item" id="nav-dashboard"><i data-lucide="layout-dashboard"></i><span class="sidebar-nav-item__label">Dashboard</span></a>
+        <a href="./products.html" class="sidebar-nav-item" id="nav-products"><i data-lucide="package"></i><span class="sidebar-nav-item__label">Produtos</span></a>
+        <a href="./categories.html" class="sidebar-nav-item" id="nav-categories"><i data-lucide="tag"></i><span class="sidebar-nav-item__label">Categorias</span></a>
+        <a href="./banners.html" class="sidebar-nav-item" id="nav-banners"><i data-lucide="image"></i><span class="sidebar-nav-item__label">Banners</span></a>
+        <div class="sidebar-section-title">Configurações</div>
+        <a href="./store-info.html" class="sidebar-nav-item" id="nav-store"><i data-lucide="store"></i><span class="sidebar-nav-item__label">Info da Loja</span></a>
+        <a href="./settings.html" class="sidebar-nav-item" id="nav-settings"><i data-lucide="settings"></i><span class="sidebar-nav-item__label">Configurações</span></a>
+        <div class="sidebar-section-title">Acesso</div>
+        <a href="../index.html" class="sidebar-nav-item" target="_blank"><i data-lucide="external-link"></i><span class="sidebar-nav-item__label">Ver Site Público</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user__avatar" id="user-avatar">N</div>
+          <div class="sidebar-user__info"><span class="sidebar-user__name" id="user-name">Neia</span><span class="sidebar-user__role">Administradora</span></div>
+          <button class="sidebar-logout" id="logout-btn"><i data-lucide="log-out"></i></button>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <main class="admin-main">
+      <header class="admin-header">
+        <button class="admin-header__menu-btn" id="mobile-menu-btn"><i data-lucide="menu"></i></button>
+        <h1 class="admin-header__title">Info da Loja</h1>
+        <div class="admin-header__actions">
+          <a href="../index.html" class="admin-header__btn" target="_blank"><i data-lucide="external-link"></i></a>
+          <div class="admin-header__avatar" id="header-avatar">N</div>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <div class="admin-page-header">
+          <div>
+            <nav class="breadcrumb">
+              <div class="breadcrumb__item"><a href="./dashboard.html" class="breadcrumb__link">Dashboard</a><span class="breadcrumb__sep">/</span></div>
+              <div class="breadcrumb__item"><span class="breadcrumb__current">Info da Loja</span></div>
+            </nav>
+            <h2 class="admin-page-title">Informações da Loja</h2>
+            <p class="admin-page-subtitle">Dados exibidos no site público (seção Sobre, Rodapé, WhatsApp)</p>
+          </div>
+        </div>
+
+        <form id="store-form" novalidate>
+          <!-- Dados Gerais -->
+          <div class="admin-form-card" style="margin-bottom:var(--space-lg)">
+            <div class="admin-section-title">Dados Gerais</div>
+            <div class="admin-form-grid" style="gap:var(--space-lg)">
+              <div class="form-group">
+                <label class="form-label" for="s-name">Nome da Loja <span class="required">*</span></label>
+                <input type="text" id="s-name" class="form-input" placeholder="Neia Confecções" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="s-phone">Telefone</label>
+                <input type="tel" id="s-phone" class="form-input" placeholder="(11) 99999-9999" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="s-email">Email</label>
+                <input type="email" id="s-email" class="form-input" placeholder="contato@neiaconfeccoes.com.br" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="s-whatsapp">WhatsApp (com DDI+DDD) <span class="required">*</span></label>
+                <input type="text" id="s-whatsapp" class="form-input" placeholder="5511999999999" />
+                <p class="form-hint">Formato: 55 + DDD + número. Ex: 5511999999999</p>
+              </div>
+              <div class="form-group admin-form-full">
+                <label class="form-label" for="s-about">Nossa História / Sobre a Loja</label>
+                <textarea id="s-about" class="form-textarea" style="min-height:120px" placeholder="Conte a história da loja..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Endereço -->
+          <div class="admin-form-card" style="margin-bottom:var(--space-lg)">
+            <div class="admin-section-title">Endereço</div>
+            <div class="admin-form-grid" style="gap:var(--space-lg)">
+              <div class="form-group admin-form-full">
+                <label class="form-label" for="s-street">Rua e Número</label>
+                <input type="text" id="s-street" class="form-input" placeholder="Rua das Flores, 245" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="s-neighborhood">Bairro</label>
+                <input type="text" id="s-neighborhood" class="form-input" placeholder="Centro" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="s-city">Cidade</label>
+                <input type="text" id="s-city" class="form-input" placeholder="São Paulo" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="s-state">Estado (UF)</label>
+                <input type="text" id="s-state" class="form-input" maxlength="2" placeholder="SP" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="s-zip">CEP</label>
+                <input type="text" id="s-zip" class="form-input" placeholder="01310-100" />
+              </div>
+              <div class="form-group admin-form-full">
+                <label class="form-label" for="s-maps">Link do Google Maps</label>
+                <input type="url" id="s-maps" class="form-input" placeholder="https://goo.gl/maps/..." />
+                <p class="form-hint">Cole o link de compartilhamento do Google Maps</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Horário -->
+          <div class="admin-form-card" style="margin-bottom:var(--space-lg)">
+            <div class="admin-section-title">Horário de Funcionamento</div>
+            <div class="hours-admin" id="hours-admin"></div>
+          </div>
+
+          <!-- Redes Sociais -->
+          <div class="admin-form-card" style="margin-bottom:var(--space-lg)">
+            <div class="admin-section-title">Redes Sociais</div>
+            <div class="admin-form-grid" style="gap:var(--space-lg)">
+              <div class="form-group">
+                <label class="form-label" for="s-instagram">Instagram</label>
+                <input type="url" id="s-instagram" class="form-input" placeholder="https://instagram.com/neiaconfeccoes" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="s-facebook">Facebook</label>
+                <input type="url" id="s-facebook" class="form-input" placeholder="https://facebook.com/neiaconfeccoes" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="s-tiktok">TikTok</label>
+                <input type="url" id="s-tiktok" class="form-input" placeholder="https://tiktok.com/@neiaconfeccoes" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="s-youtube">YouTube</label>
+                <input type="url" id="s-youtube" class="form-input" placeholder="https://youtube.com/@neiaconfeccoes" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn--ghost" onclick="loadData()">Descartar Alterações</button>
+            <button type="submit" class="btn btn--primary" id="save-btn">
+              <i data-lucide="save"></i> Salvar Informações
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/admin-shared.js"></script>
+  <script>
+    AdminShared.requireAuth();
+    AdminShared.initSidebar('nav-store');
+    AdminShared.initUser();
+
+    const DEFAULT_HOURS = [
+      { day: 'Segunda a Sexta', open: '09:00', close: '18:00', closed: false },
+      { day: 'Sábado',          open: '09:00', close: '13:00', closed: false },
+      { day: 'Domingo',         open: '',      close: '',      closed: true  }
+    ];
+
+    function loadData() {
+      const s = NeiaDB.Store.get();
+
+      document.getElementById('s-name').value     = s.name || '';
+      document.getElementById('s-phone').value    = s.phone || '';
+      document.getElementById('s-email').value    = s.email || '';
+      document.getElementById('s-whatsapp').value = s.whatsapp || '';
+      document.getElementById('s-about').value    = s.about || '';
+
+      const a = s.address || {};
+      document.getElementById('s-street').value       = a.street || '';
+      document.getElementById('s-neighborhood').value = a.neighborhood || '';
+      document.getElementById('s-city').value         = a.city || '';
+      document.getElementById('s-state').value        = a.state || '';
+      document.getElementById('s-zip').value          = a.zip || '';
+      document.getElementById('s-maps').value         = a.maps_url || '';
+
+      document.getElementById('s-instagram').value = s.social?.instagram || '';
+      document.getElementById('s-facebook').value  = s.social?.facebook  || '';
+      document.getElementById('s-tiktok').value    = s.social?.tiktok    || '';
+      document.getElementById('s-youtube').value   = s.social?.youtube   || '';
+
+      renderHours(s.hours || DEFAULT_HOURS);
+    }
+
+    function renderHours(hours) {
+      const container = document.getElementById('hours-admin');
+      container.innerHTML = hours.map((h, i) => `
+        <div class="hours-admin-row ${h.closed ? 'closed' : ''}" id="hour-row-${i}">
+          <div class="hours-admin-row__day">${h.day}</div>
+          <div class="form-group" style="margin:0">
+            <input type="time" class="form-input hour-open" data-idx="${i}" value="${h.open || ''}" ${h.closed ? 'disabled' : ''} style="padding:.5rem .75rem">
+          </div>
+          <div class="form-group" style="margin:0">
+            <input type="time" class="form-input hour-close" data-idx="${i}" value="${h.close || ''}" ${h.closed ? 'disabled' : ''} style="padding:.5rem .75rem">
+          </div>
+          <label class="toggle-switch" style="flex-shrink:0">
+            <input type="checkbox" class="hour-closed" data-idx="${i}" ${h.closed ? 'checked' : ''}>
+            <span class="toggle-track"></span>
+            <span class="toggle-label" style="font-size:.8125rem">Fechado</span>
+          </label>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.hour-closed').forEach(tog => {
+        tog.addEventListener('change', () => {
+          const idx  = tog.dataset.idx;
+          const row  = document.getElementById(`hour-row-${idx}`);
+          const openIn  = row.querySelector('.hour-open');
+          const closeIn = row.querySelector('.hour-close');
+          openIn.disabled  = tog.checked;
+          closeIn.disabled = tog.checked;
+          row.classList.toggle('closed', tog.checked);
+        });
+      });
+    }
+
+    function getHours() {
+      const rows = document.querySelectorAll('.hours-admin-row');
+      const days = ['Segunda a Sexta', 'Sábado', 'Domingo'];
+      return [...rows].map((row, i) => ({
+        day:    days[i] || `Dia ${i+1}`,
+        open:   row.querySelector('.hour-open')?.value  || null,
+        close:  row.querySelector('.hour-close')?.value || null,
+        closed: row.querySelector('.hour-closed')?.checked || false
+      }));
+    }
+
+    document.getElementById('store-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameOk = AdminShared.validateField(document.getElementById('s-name'), { required: true });
+      const waOk   = AdminShared.validateField(document.getElementById('s-whatsapp'), { required: true });
+      if (!nameOk || !waOk) { AdminShared.showToast('error', 'Campos obrigatórios', 'Preencha Nome da Loja e WhatsApp.'); return; }
+
+      const saveBtn = document.getElementById('save-btn');
+      saveBtn.disabled = true;
+      saveBtn.innerHTML = '<span class="spinner spinner--sm spinner--white"></span> Salvando...';
+
+      setTimeout(() => {
+        NeiaDB.Store.set({
+          name:     document.getElementById('s-name').value.trim(),
+          phone:    document.getElementById('s-phone').value.trim(),
+          email:    document.getElementById('s-email').value.trim(),
+          whatsapp: document.getElementById('s-whatsapp').value.replace(/\D/g, ''),
+          about:    document.getElementById('s-about').value.trim(),
+          address: {
+            street:       document.getElementById('s-street').value.trim(),
+            neighborhood: document.getElementById('s-neighborhood').value.trim(),
+            city:         document.getElementById('s-city').value.trim(),
+            state:        document.getElementById('s-state').value.trim().toUpperCase(),
+            zip:          document.getElementById('s-zip').value.trim(),
+            maps_url:     document.getElementById('s-maps').value.trim()
+          },
+          social: {
+            instagram: document.getElementById('s-instagram').value.trim(),
+            facebook:  document.getElementById('s-facebook').value.trim(),
+            tiktok:    document.getElementById('s-tiktok').value.trim(),
+            youtube:   document.getElementById('s-youtube').value.trim()
+          },
+          hours: getHours()
+        });
+
+        AdminShared.showToast('success', 'Informações salvas!', 'As alterações estão visíveis no site.');
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = '<i data-lucide="save"></i> Salvar Informações';
+        lucide.createIcons();
+      }, 500);
+    });
+
+    loadData();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
