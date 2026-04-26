@@ -159,6 +159,7 @@ button {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity var(--transition-slow), transform var(--transition-slow);
+  transition-delay: var(--delay, 0s);
 }
 
 .reveal.visible {

@@ -8,6 +8,36 @@
   <meta property="og:title" content="Neia Confecções — Moda com Elegância" />
   <meta property="og:description" content="Vitrine digital da Neia Confecções. Explore nosso catálogo e fale conosco pelo WhatsApp." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://neiaconfeccoes.com.br/" />
+  <meta property="og:image" content="https://neiaconfeccoes.com.br/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Neia Confecções — Moda com Elegância" />
+  <meta name="twitter:description" content="Moda feminina, masculina e infantil com elegância. Mais de 15 anos de história." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='85' text-anchor='middle' x='50'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ClothingStore",
+    "name": "Neia Confecções",
+    "description": "Moda feminina, masculina e infantil com elegância e qualidade há mais de 15 anos.",
+    "url": "https://neiaconfeccoes.com.br",
+    "telephone": "(11) 99999-9999",
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rua Exemplo, 123",
+      "addressLocality": "Cidade",
+      "addressRegion": "SP",
+      "addressCountry": "BR"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "18:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday"], "opens": "09:00", "closes": "14:00" }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -109,19 +139,28 @@
 
         <!-- Search & Filter -->
         <div class="catalog-controls">
-          <div class="search-bar" role="search">
-            <i data-lucide="search" class="search-bar__icon" aria-hidden="true"></i>
-            <input
-              type="search"
-              class="search-bar__input"
-              id="product-search"
-              placeholder="Buscar produto..."
-              aria-label="Buscar produtos"
-              autocomplete="off"
-            />
-            <button class="search-bar__clear" id="search-clear" aria-label="Limpar busca" style="display:none">
-              <i data-lucide="x"></i>
-            </button>
+          <div class="catalog-toolbar">
+            <div class="search-bar" role="search">
+              <i data-lucide="search" class="search-bar__icon" aria-hidden="true"></i>
+              <input
+                type="search"
+                class="search-bar__input"
+                id="product-search"
+                placeholder="Buscar produto..."
+                aria-label="Buscar produtos"
+                autocomplete="off"
+              />
+              <button class="search-bar__clear" id="search-clear" aria-label="Limpar busca" style="display:none">
+                <i data-lucide="x"></i>
+              </button>
+            </div>
+            <select class="sort-select" id="product-sort" aria-label="Ordenar produtos">
+              <option value="default">Ordenar: Padrão</option>
+              <option value="price-asc">Menor preço</option>
+              <option value="price-desc">Maior preço</option>
+              <option value="promo">Promoções primeiro</option>
+              <option value="name">A – Z</option>
+            </select>
           </div>
           <div class="category-tabs" role="tablist" aria-label="Filtro por categoria" id="category-tabs">
             <button class="tab-btn tab-btn--active" role="tab" aria-selected="true" data-filter="all" id="tab-all">
@@ -134,7 +173,61 @@
 
         <!-- Product Grid -->
         <div class="product-grid" id="product-grid" aria-live="polite" aria-label="Grade de produtos">
-          <!-- Injected by JS -->
+          <!-- Skeleton cards shown until JS renders real products -->
+          <div class="product-card product-card--skeleton" aria-hidden="true">
+            <div class="product-card__image-wrap"><div class="skeleton skeleton-image"></div></div>
+            <div class="product-card__body" style="gap:8px;display:flex;flex-direction:column;padding:16px">
+              <div class="skeleton skeleton-line" style="height:11px;width:55%"></div>
+              <div class="skeleton skeleton-line" style="height:18px;width:88%"></div>
+              <div class="skeleton skeleton-line" style="height:11px;width:40%;margin-top:4px"></div>
+              <div class="skeleton skeleton-btn" style="margin-top:12px"></div>
+            </div>
+          </div>
+          <div class="product-card product-card--skeleton" aria-hidden="true">
+            <div class="product-card__image-wrap"><div class="skeleton skeleton-image"></div></div>
+            <div class="product-card__body" style="gap:8px;display:flex;flex-direction:column;padding:16px">
+              <div class="skeleton skeleton-line" style="height:11px;width:45%"></div>
+              <div class="skeleton skeleton-line" style="height:18px;width:80%"></div>
+              <div class="skeleton skeleton-line" style="height:11px;width:35%;margin-top:4px"></div>
+              <div class="skeleton skeleton-btn" style="margin-top:12px"></div>
+            </div>
+          </div>
+          <div class="product-card product-card--skeleton" aria-hidden="true">
+            <div class="product-card__image-wrap"><div class="skeleton skeleton-image"></div></div>
+            <div class="product-card__body" style="gap:8px;display:flex;flex-direction:column;padding:16px">
+              <div class="skeleton skeleton-line" style="height:11px;width:60%"></div>
+              <div class="skeleton skeleton-line" style="height:18px;width:92%"></div>
+              <div class="skeleton skeleton-line" style="height:11px;width:42%;margin-top:4px"></div>
+              <div class="skeleton skeleton-btn" style="margin-top:12px"></div>
+            </div>
+          </div>
+          <div class="product-card product-card--skeleton" aria-hidden="true">
+            <div class="product-card__image-wrap"><div class="skeleton skeleton-image"></div></div>
+            <div class="product-card__body" style="gap:8px;display:flex;flex-direction:column;padding:16px">
+              <div class="skeleton skeleton-line" style="height:11px;width:50%"></div>
+              <div class="skeleton skeleton-line" style="height:18px;width:75%"></div>
+              <div class="skeleton skeleton-line" style="height:11px;width:38%;margin-top:4px"></div>
+              <div class="skeleton skeleton-btn" style="margin-top:12px"></div>
+            </div>
+          </div>
+          <div class="product-card product-card--skeleton" aria-hidden="true">
+            <div class="product-card__image-wrap"><div class="skeleton skeleton-image"></div></div>
+            <div class="product-card__body" style="gap:8px;display:flex;flex-direction:column;padding:16px">
+              <div class="skeleton skeleton-line" style="height:11px;width:58%"></div>
+              <div class="skeleton skeleton-line" style="height:18px;width:85%"></div>
+              <div class="skeleton skeleton-line" style="height:11px;width:44%;margin-top:4px"></div>
+              <div class="skeleton skeleton-btn" style="margin-top:12px"></div>
+            </div>
+          </div>
+          <div class="product-card product-card--skeleton" aria-hidden="true">
+            <div class="product-card__image-wrap"><div class="skeleton skeleton-image"></div></div>
+            <div class="product-card__body" style="gap:8px;display:flex;flex-direction:column;padding:16px">
+              <div class="skeleton skeleton-line" style="height:11px;width:48%"></div>
+              <div class="skeleton skeleton-line" style="height:18px;width:78%"></div>
+              <div class="skeleton skeleton-line" style="height:11px;width:36%;margin-top:4px"></div>
+              <div class="skeleton skeleton-btn" style="margin-top:12px"></div>
+            </div>
+          </div>
         </div>
 
         <!-- Empty State -->
@@ -143,6 +236,38 @@
           <h3 class="empty-state__title">Nenhum produto encontrado</h3>
           <p class="empty-state__desc">Tente buscar por outro termo ou explore outras categorias</p>
           <button class="btn btn--primary" id="reset-search">Ver todos os produtos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BENEFÍCIOS ===================== -->
+    <section class="section benefits-section" aria-labelledby="benefits-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">Por que nos escolher</p>
+          <h2 class="section-title" id="benefits-title">Nossos Diferenciais</h2>
+        </div>
+        <div class="benefits-grid">
+          <div class="benefit-item reveal" style="--delay:0s">
+            <div class="benefit-item__icon"><i data-lucide="message-circle"></i></div>
+            <h3 class="benefit-item__title">Compra pelo WhatsApp</h3>
+            <p class="benefit-item__desc">Atendimento rápido e personalizado diretamente no seu celular, sem complicações</p>
+          </div>
+          <div class="benefit-item reveal" style="--delay:0.1s">
+            <div class="benefit-item__icon"><i data-lucide="shield-check"></i></div>
+            <h3 class="benefit-item__title">Qualidade Garantida</h3>
+            <p class="benefit-item__desc">Peças selecionadas com cuidado para garantir o melhor caimento e durabilidade</p>
+          </div>
+          <div class="benefit-item reveal" style="--delay:0.2s">
+            <div class="benefit-item__icon"><i data-lucide="map-pin"></i></div>
+            <h3 class="benefit-item__title">Loja Física Local</h3>
+            <p class="benefit-item__desc">Venha nos visitar, experimentar e se apaixonar pelas peças pessoalmente</p>
+          </div>
+          <div class="benefit-item reveal" style="--delay:0.3s">
+            <div class="benefit-item__icon"><i data-lucide="users"></i></div>
+            <h3 class="benefit-item__title">Moda para a Família</h3>
+            <p class="benefit-item__desc">Coleções femininas, masculinas e infantis — todo mundo bem vestido</p>
+          </div>
         </div>
       </div>
     </section>
@@ -159,6 +284,21 @@
               A Neia Confecções nasceu do sonho de oferecer roupas bonitas, de qualidade e com preços justos
               para toda a família.
             </p>
+
+            <div class="trust-badges">
+              <div class="trust-badge reveal" style="--delay:0.05s">
+                <span class="trust-badge__number">15+</span>
+                <span class="trust-badge__label">Anos de história</span>
+              </div>
+              <div class="trust-badge reveal" style="--delay:0.15s">
+                <span class="trust-badge__number">500+</span>
+                <span class="trust-badge__label">Clientes satisfeitos</span>
+              </div>
+              <div class="trust-badge reveal" style="--delay:0.25s">
+                <span class="trust-badge__number">3</span>
+                <span class="trust-badge__label">Linhas de moda</span>
+              </div>
+            </div>
 
             <div class="about-info">
               <div class="info-item" id="store-address-block">

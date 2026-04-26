@@ -184,11 +184,12 @@
       return;
     }
 
-    grid.innerHTML = categories.map(cat => {
+    grid.innerHTML = categories.map((cat, i) => {
       const count = NeiaDB.Categories.countProducts(cat.id);
       const slug  = cat.slug || cat.name.toLowerCase().replace(/ /g, '-');
       return `
         <a href="#catalogo" class="category-card category-card--${slug} reveal"
+           style="--delay:${i * 0.08}s"
            data-filter="${cat.id}" aria-label="Ver produtos de ${cat.name}">
           ${cat.image_url
             ? `<img src="${cat.image_url}" alt="${cat.image_alt || cat.name}" class="category-card__image" loading="lazy">`
@@ -218,9 +219,10 @@
     });
   }
 
-  /* ── Catalog / Filtering / Search ── */
+  /* ── Catalog / Filtering / Search / Sort ── */
   let activeFilter = 'all';
   let searchTerm   = '';
+  let sortOrder    = 'default';
 
   function buildTabs() {
     const tabsEl = $('#category-tabs');
@@ -279,6 +281,13 @@
         p.description?.toLowerCase().includes(t)
       );
     }
+    const getPrice = p => p.is_promo && p.promo_price ? p.promo_price : p.price;
+    switch (sortOrder) {
+      case 'price-asc':  list.sort((a, b) => getPrice(a) - getPrice(b)); break;
+      case 'price-desc': list.sort((a, b) => getPrice(b) - getPrice(a)); break;
+      case 'promo':      list.sort((a, b) => (b.is_promo ? 1 : 0) - (a.is_promo ? 1 : 0)); break;
+      case 'name':       list.sort((a, b) => a.name.localeCompare(b.name, 'pt')); break;
+    }
     return list;
   }
 
@@ -304,19 +313,24 @@
 
     if (empty) empty.style.display = 'none';
 
-    grid.innerHTML = filtered.map(p => {
+    grid.innerHTML = filtered.map((p, i) => {
       const cat = NeiaDB.Categories.getById(p.category_id);
       const productUrl = `produto.html?id=${p.id}`;
       const priceStr = NeiaDB.Format.currency(p.is_promo && p.promo_price ? p.promo_price : p.price);
       return `
-        <article class="product-card reveal" data-product-id="${p.id}">
-          <a href="${productUrl}" class="product-card__image-wrap" aria-label="Ver detalhes de ${p.name}">
-            ${p.image_url
-              ? `<img src="${p.image_url}" alt="${p.image_alt || p.name}" class="product-card__image" loading="lazy">`
-              : `<div class="product-card__image-placeholder" aria-label="${p.name}"><i data-lucide="package" style="width:48px;height:48px"></i></div>`
-            }
+        <article class="product-card reveal" style="--delay:${Math.min(i, 8) * 0.07}s" data-product-id="${p.id}">
+          <div class="product-card__image-wrap">
+            <a href="${productUrl}" aria-label="Ver detalhes de ${p.name}" style="display:contents">
+              ${p.image_url
+                ? `<img src="${p.image_url}" alt="${p.image_alt || p.name}" class="product-card__image" loading="lazy">`
+                : `<div class="product-card__image-placeholder" aria-label="${p.name}"><i data-lucide="package" style="width:48px;height:48px"></i></div>`
+              }
+            </a>
             ${p.is_promo ? `<div class="product-card__promo-badge" aria-label="Produto em promoção">PROMO</div>` : ''}
-          </a>
+            <button class="product-card__share-btn" data-share-url="${productUrl}" data-share-name="${p.name}" aria-label="Compartilhar ${p.name}" title="Compartilhar">
+              <i data-lucide="share-2"></i>
+            </button>
+          </div>
           <div class="product-card__body">
             <div class="product-card__category">${cat ? cat.name : ''}</div>
             <a href="${productUrl}" style="text-decoration:none;"><h3 class="product-card__name">${p.name}</h3></a>
@@ -390,6 +404,38 @@
       clearBtn.style.display = 'none';
       updateTabs();
       renderProducts();
+    });
+
+    const sortSelect = $('#product-sort');
+    on(sortSelect, 'change', () => {
+      sortOrder = sortSelect.value;
+      renderProducts();
+    });
+  }
+
+  /* ── Share Product ── */
+  function shareProduct(url, name) {
+    const fullUrl = new URL(url, window.location.href).href;
+    if (navigator.share) {
+      navigator.share({ title: name + ' — Neia Confecções', url: fullUrl }).catch(() => {});
+    } else {
+      navigator.clipboard.writeText(fullUrl).then(() => {
+        showToast('success', 'Link copiado!', 'Cole no WhatsApp ou onde preferir.');
+      }).catch(() => {
+        showToast('info', 'Compartilhar', name);
+      });
+    }
+  }
+
+  function initShareButtons() {
+    const grid = $('#product-grid');
+    if (!grid) return;
+    on(grid, 'click', (e) => {
+      const btn = e.target.closest('.product-card__share-btn');
+      if (!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      shareProduct(btn.dataset.shareUrl, btn.dataset.shareName);
     });
   }
 
@@ -530,6 +576,7 @@
     buildTabs();
     renderProducts();
     initSearch();
+    initShareButtons();
     initAbout();
     initFooter();
     initWhatsAppFAB();
